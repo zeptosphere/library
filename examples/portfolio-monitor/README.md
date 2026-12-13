@@ -17,7 +17,7 @@ condition.
 ## Run it
 
 ```bash
-bash mixer/provision.sh
+bash proteus/provision.sh
 bash tests/check.sh
 ```
 

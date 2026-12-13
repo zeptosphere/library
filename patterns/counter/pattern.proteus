@@ -1,6 +1,6 @@
 // Counter — the smallest demonstration of state that changes through a method.
 //
-//   node ../../tools/mixer.js patterns/counter/pattern.mix http://127.0.0.1:5070 --key=dev-key-123
+//   node ../../tools/proteus.js patterns/counter/pattern.proteus http://127.0.0.1:5070 --key=dev-key-123
 //   curl -X POST http://127.0.0.1:5070/objects/urn:dev:pattern:counter/hooks/increment \
 //        -H 'X-API-Key: dev-key-123' -H 'Content-Type: application/json' -d '{"by": 3}'
 //

@@ -16,10 +16,10 @@ One board over the three monitoring examples.
 ## Run it
 
 ```bash
-bash ../../examples/sensor-monitor/mixer/provision.sh
-bash ../../examples/news-monitor/mixer/provision.sh
-bash ../../examples/portfolio-monitor/mixer/provision.sh
-bash mixer/provision.sh
+bash ../../examples/sensor-monitor/proteus/provision.sh
+bash ../../examples/news-monitor/proteus/provision.sh
+bash ../../examples/portfolio-monitor/proteus/provision.sh
+bash proteus/provision.sh
 bash tests/check.sh
 ```
 

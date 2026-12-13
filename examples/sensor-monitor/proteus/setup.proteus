@@ -1,6 +1,6 @@
 // Sensor Monitor — the entity that measures, judges and remembers; the applications that only look.
 //
-//   node ../../tools/mixer.js examples/sensor-monitor/mixer/setup.mix http://127.0.0.1:5070 --key=dev-key-123
+//   node ../../tools/proteus.js examples/sensor-monitor/proteus/setup.proteus http://127.0.0.1:5070 --key=dev-key-123
 //
 // Each sensor generates a measurement on its own schedule, compares it with its own threshold, marks
 // the measurement in breach or not, counts the breaches and keeps the history. Neither application in

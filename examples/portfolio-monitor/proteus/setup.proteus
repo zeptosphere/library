@@ -1,6 +1,6 @@
 // Portfolio Monitor — holdings, a market that moves on its own, and a monitor with a condition.
 //
-//   node ../../tools/mixer.js examples/portfolio-monitor/mixer/setup.mix http://127.0.0.1:5070 --key=dev-key-123
+//   node ../../tools/proteus.js examples/portfolio-monitor/proteus/setup.proteus http://127.0.0.1:5070 --key=dev-key-123
 //
 // Three kinds of entity, and the division between them is the point:
 //

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The whole Library, end to end, against a running space.
 #
-#   BASE=http://127.0.0.1:5070 KEY=dev-key-123 MIXER=/path/to/mixer.js bash tests/run.sh
+#   BASE=http://127.0.0.1:5070 KEY=dev-key-123 PROTEUS=/path/to/proteus.js bash tests/run.sh
 #
 # Provisions the three examples and the ecosystem, then runs each check, the patterns, and two
 # properties that only appear when the examples are installed together:
@@ -22,7 +22,7 @@ for pkg in examples/notes examples/mind-map examples/projects examples/news-moni
            examples/portfolio-monitor examples/sensor-monitor \
            ecosystems/personal-workspace ecosystems/monitoring-environment; do
   printf '  %s\n' "$pkg"
-  bash "$pkg/mixer/provision.sh" >/tmp/lib-prov.log 2>&1 || { printf '    failed\n'; tail -3 /tmp/lib-prov.log | sed 's/^/    /'; fail=$((fail+1)); }
+  bash "$pkg/proteus/provision.sh" >/tmp/lib-prov.log 2>&1 || { printf '    failed\n'; tail -3 /tmp/lib-prov.log | sed 's/^/    /'; fail=$((fail+1)); }
 done
 
 step "Checks"
@@ -39,7 +39,7 @@ step "A reset removes only what the example declares"
 spare="urn:dev:library:note:not-from-the-example"
 curl -s -o /dev/null -X PUT "$BASE/objects/$spare" -H "X-API-Key: $KEY" -H 'Content-Type: application/json' \
      -d '{"@context":"https://sodea.org/context/1","@id":"urn:dev:library:note:not-from-the-example","@type":"Note","title":"Mine, not the example'"'"'s","body":"This note was not created by the example. A reset must leave it alone."}'
-bash examples/notes/mixer/reset.sh >/tmp/lib-reset.log 2>&1
+bash examples/notes/proteus/reset.sh >/tmp/lib-reset.log 2>&1
 kept=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/objects/$spare")
 restored=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/objects/urn:dev:library:note:welcome")
 if [ "$kept" = "200" ] && [ "$restored" = "200" ]; then

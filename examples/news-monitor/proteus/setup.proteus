@@ -1,6 +1,6 @@
 // News Monitor — a feed entity that reads, filters, de-duplicates and accumulates articles.
 //
-//   node ../../tools/mixer.js examples/news-monitor/mixer/setup.mix http://127.0.0.1:5070 --key=dev-key-123
+//   node ../../tools/proteus.js examples/news-monitor/proteus/setup.proteus http://127.0.0.1:5070 --key=dev-key-123
 //
 // The source is a recorded feed served by the same server (assets/sample-feed.json, mounted with the
 // application). Only the source is simulated: the polling, the filtering, the de-duplication and the

@@ -5,7 +5,7 @@
 #   BASE=http://127.0.0.1:5010 KEY=dev-key-123 bash tools/provision.sh
 #
 # Idempotent: running it twice changes nothing. It does not need a server of its own — any Morpheus
-# with the mixer will do.
+# with Proteus will do.
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -13,15 +13,15 @@ cd "$HERE"
 
 export BASE="${BASE:-http://127.0.0.1:5070}"
 export KEY="${KEY:-dev-key-123}"
-if [ -z "${MIXER:-}" ]; then
+if [ -z "${PROTEUS:-}" ]; then
   for candidate in \
-      "$HOME/quickstart/vendor/provisioning/mixer/mixer.js" \
-      "$HOME/dev/quickstart/vendor/provisioning/mixer/mixer.js" \
-      "$HOME/Library/CloudStorage/Dropbox/quickstart/vendor/provisioning/mixer/mixer.js"; do
-    [ -f "$candidate" ] && MIXER="$candidate" && break
+      "$HOME/quickstart/vendor/proteus/proteus.js" \
+      "$HOME/dev/quickstart/vendor/proteus/proteus.js" \
+      "$HOME/Library/CloudStorage/Dropbox/quickstart/vendor/proteus/proteus.js"; do
+    [ -f "$candidate" ] && PROTEUS="$candidate" && break
   done
 fi
-export MIXER="${MIXER:-}"
+export PROTEUS="${PROTEUS:-}"
 
 order=(
   examples/notes
@@ -37,7 +37,7 @@ order=(
 fail=0
 for pkg in "${order[@]}"; do
   printf '%-34s ' "$pkg"
-  if bash "$pkg/mixer/provision.sh" >/tmp/lib-prov.log 2>&1; then
+  if bash "$pkg/proteus/provision.sh" >/tmp/lib-prov.log 2>&1; then
     printf 'ok\n'
   else
     printf 'FAILED\n'
@@ -49,9 +49,9 @@ done
 # The patterns are single-capability entities rather than applications, but they belong in a full
 # installation: they are what Guided Discovery and conformance work will draw on.
 for dir in patterns/*/; do
-  [ -f "$dir/pattern.mix" ] || continue
+  [ -f "$dir/pattern.proteus" ] || continue
   printf '%-34s ' "$dir"
-  if node "$MIXER" "$dir/pattern.mix" "$BASE" --key="$KEY" --no-record >/tmp/lib-prov.log 2>&1; then
+  if node "$PROTEUS" "$dir/pattern.proteus" "$BASE" --key="$KEY" --no-record >/tmp/lib-prov.log 2>&1; then
     printf 'ok\n'
   else
     printf 'FAILED\n'; tail -3 /tmp/lib-prov.log | sed 's/^/    /'; fail=$((fail+1))

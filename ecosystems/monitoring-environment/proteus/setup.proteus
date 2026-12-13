@@ -1,6 +1,6 @@
 // The monitoring environment — one board over three examples that act on their own.
 //
-//   node ../../tools/mixer.js ecosystems/monitoring-environment/mixer/setup.mix http://127.0.0.1:5070 --key=dev-key-123
+//   node ../../tools/proteus.js ecosystems/monitoring-environment/proteus/setup.proteus http://127.0.0.1:5070 --key=dev-key-123
 //
 // Install examples/sensor-monitor, examples/news-monitor and examples/portfolio-monitor first. The
 // board carries the identities of what it watches and summarises them on its own schedule; it decides

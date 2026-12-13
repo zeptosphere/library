@@ -1,7 +1,7 @@
 // Notes — three notes to start from: an identity each, a body, tags, and a history that the
 // server keeps for every change.
 //
-//   node ../../tools/mixer.js examples/notes/mixer/setup.mix http://127.0.0.1:5070 --key=dev-key-123
+//   node ../../tools/proteus.js examples/notes/proteus/setup.proteus http://127.0.0.1:5070 --key=dev-key-123
 //
 // $keep means a re-run never overwrites what you have written in the application.
 
@@ -38,5 +38,5 @@ ensure first {
   "slug": "your-first-note",
   "title": { "$keep": "Your first note" },
   "tags": { "$keep": ["library"] },
-  "body": { "$keep": "Write here. Then use mixer/reset.sh to see what a deliberate reset does — and notice that it touches only the notes this example declares." }
+  "body": { "$keep": "Write here. Then use proteus/reset.sh to see what a deliberate reset does — and notice that it touches only the notes this example declares." }
 }

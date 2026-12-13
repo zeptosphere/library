@@ -17,7 +17,7 @@ data rather than something each reader's screen decides.
 ## Run it
 
 ```bash
-bash mixer/provision.sh
+bash proteus/provision.sh
 bash tests/check.sh
 ```
 

@@ -24,8 +24,8 @@ field() { printf '%s' "$1" | python3 -c "import json,sys;d=json.load(sys.stdin);
 
 printf '\033[1mProvisioning the patterns\033[0m\n'
 for dir in patterns/*/; do
-  [ -f "$dir/pattern.mix" ] || continue
-  node "$MIXER" "$dir/pattern.mix" "$BASE" --key="$KEY" --no-record >/dev/null 2>&1 \
+  [ -f "$dir/pattern.proteus" ] || continue
+  node "$PROTEUS" "$dir/pattern.proteus" "$BASE" --key="$KEY" --no-record >/dev/null 2>&1 \
     && printf '  %s\n' "$(basename "$dir")" || printf '  %s FAILED\n' "$(basename "$dir")"
 done
 

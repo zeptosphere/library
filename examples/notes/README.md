@@ -17,12 +17,12 @@ the one to read first.
 ## Run it
 
 ```bash
-bash mixer/provision.sh        # create three notes
+bash proteus/provision.sh        # create three notes
 bash tests/check.sh            # what this example claims, asked of the space
 ```
 
-Serve `app/` from the server (a `mounts` entry) and open `/notes/`. `mixer/reset.sh` restores the
-three notes; `mixer/remove.sh` removes only them.
+Serve `app/` from the server (a `mounts` entry) and open `/notes/`. `proteus/reset.sh` restores the
+three notes; `proteus/remove.sh` removes only them.
 
 ## What is in the application, and what is not
 

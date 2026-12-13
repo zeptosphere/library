@@ -2,11 +2,15 @@
 
 Reproducible digital environments, not code samples.
 
-Each entry is a package: the entities it declares, the mixer scripts that create them, an application
+Each entry is a package: the entities it declares, the Proteus scripts that create them, an application
 that uses them, and a check that says what it claims. Install one into any entity space — the
 Quickstart's, or your own — and it works.
 
-**v0.2** contains six applications and two ecosystems. v0.1 was about information that endures; v0.2 is
+The tool that deploys these packages was called the Mixer and its scripts were `.mix` files. It is now
+**Proteus**, its scripts are `.proteus`, and a package keeps them in `proteus/`. Every package here has
+been converted; `provision.sh`, `reset.sh` and `remove.sh` are unchanged in what they do.
+
+**v0.2** contains six applications and two ecosystems. v0.1 was about information that endures; v0.2 was
 about entities that *act* — a feed that polls, a market that moves, a sensor that measures, judges and
 keeps its history without anyone watching.
 
@@ -61,14 +65,14 @@ Then open `/notes/`, `/mindmap/?type=Topic`, `/projects/`, `/sensor-dashboard/`,
 ## Run one
 
 If you would rather take them one at a time, the Quickstart provides what you need:
-`~/quickstart/vendor/provisioning/mixer/mixer.js`, server at `http://127.0.0.1:5070`.
+`~/quickstart/vendor/provisioning/proteus/proteus.js`, server at `http://127.0.0.1:5070`.
 
 ```bash
 export BASE=http://127.0.0.1:5070
 export KEY=dev-key-123
-export MIXER=$HOME/quickstart/vendor/provisioning/mixer/mixer.js
+export PROTEUS=$HOME/quickstart/vendor/provisioning/proteus/proteus.js
 
-bash examples/notes/mixer/provision.sh      # create the entities
+bash examples/notes/proteus/provision.sh      # create the entities
 bash examples/notes/tests/check.sh          # ask the space what it claims
 ```
 
@@ -105,7 +109,7 @@ them survive deleting the application.
 
 ## Patterns
 
-Ten single-capability entities, each with a hook, a `.mix` file and a test:
+Ten single-capability entities, each with a hook, a `.proteus` file and a test:
 
 ```bash
 bash tests/patterns.sh      # provisions all ten and checks what each returns

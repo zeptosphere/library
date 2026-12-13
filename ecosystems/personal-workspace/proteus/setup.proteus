@@ -1,6 +1,6 @@
 // The personal workspace — three applications over one collection of entities.
 //
-//   node ../../tools/mixer.js ecosystems/personal-workspace/mixer/setup.mix http://127.0.0.1:5070 --key=dev-key-123
+//   node ../../tools/proteus.js ecosystems/personal-workspace/proteus/setup.proteus http://127.0.0.1:5070 --key=dev-key-123
 //
 // Run examples/notes, examples/mind-map and examples/projects first. This script adds topics that
 // *represent* entities those applications created: a note, an activity, a project. The map shows

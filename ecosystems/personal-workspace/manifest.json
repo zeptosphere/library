@@ -21,14 +21,14 @@
     "urn:dev:ecosystem:topic:an-activity",
     "urn:dev:ecosystem:topic:a-project"
   ],
-  "mixer": {
-    "setup": "mixer/setup.mix",
-    "reset": "mixer/reset.sh",
-    "remove": "mixer/remove.sh"
+  "proteus": {
+    "setup": "proteus/setup.proteus",
+    "reset": "proteus/reset.sh",
+    "remove": "proteus/remove.sh"
   },
   "requires": {
     "server": "morpheus",
-    "mixer": "v0.1.0",
+    "proteus": "v0.1.0",
     "external": []
   }
 }

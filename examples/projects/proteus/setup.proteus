@@ -1,6 +1,6 @@
 // Projects — a small project with six activities and the dependency graph between them.
 //
-//   node ../../tools/mixer.js examples/projects/mixer/setup.mix http://127.0.0.1:5070 --key=dev-key-123
+//   node ../../tools/proteus.js examples/projects/proteus/setup.proteus http://127.0.0.1:5070 --key=dev-key-123
 //
 // `ensure` and `$keep` make this safe to run on a living space: the activities you add in the
 // application are not removed by a re-run, and their status is never reset.

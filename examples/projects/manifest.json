@@ -24,10 +24,10 @@
     "urn:dev:library:activity:ecosystem",
     "urn:dev:library:activity:page"
   ],
-  "mixer": {
-    "setup": "mixer/setup.mix",
-    "reset": "mixer/reset.sh",
-    "remove": "mixer/remove.sh"
+  "proteus": {
+    "setup": "proteus/setup.proteus",
+    "reset": "proteus/reset.sh",
+    "remove": "proteus/remove.sh"
   },
   "app": {
     "entry": "app/index.html",
@@ -36,7 +36,7 @@
   },
   "requires": {
     "server": "morpheus",
-    "mixer": "v0.1.0",
+    "proteus": "v0.1.0",
     "external": []
   }
 }

@@ -31,11 +31,11 @@ behaviour survives, and a second application gets it without reimplementing anyt
 ```
 example-name/
 ├── README.md            what it demonstrates, how to run it, what to expect
-├── manifest.json        identity, entity types, mixer scripts, the applications
+├── manifest.json        identity, entity types, proteus scripts, the applications
 ├── entities.txt         the identities this example declares — the only ones reset removes
-├── mixer/
-│   ├── setup.mix        create or update (idempotent)
-│   ├── provision.sh     wrapper: runs setup.mix
+├── proteus/
+│   ├── setup.proteus        create or update (idempotent)
+│   ├── provision.sh     wrapper: runs setup.proteus
 │   ├── reset.sh         delete the declared entities, then provision
 │   └── remove.sh        delete the declared entities
 ├── app/
@@ -48,7 +48,7 @@ example-name/
     └── preview.png
 ```
 
-The mixer creates and merges. It has no delete instruction, so removal is an API call, and it is
+The proteus creates and merges. It has no delete instruction, so removal is an API call, and it is
 deliberately narrow: `entities.txt` lists what the example owns and nothing else. That is what makes
 an example safe to install into a space that already holds other things.
 
@@ -77,7 +77,7 @@ Three consequences worth knowing before you write one:
 - `save(obj)` writes the object; there is no implicit save at the end of a hook.
 - A hook that raises appears in the response of the request that invoked it, and in the server log;
   it does not take the server down.
-- A comment placed between two hooks in a `.mix` file is swallowed into the first one's code.
+- A comment placed between two hooks in a `.proteus` file is swallowed into the first one's code.
 
 ## Dependencies
 
@@ -107,7 +107,7 @@ An entity created by a hook sets both itself — the article a feed poll creates
 `news-monitor`, the object a factory mints under `patterns`. A new object with neither lands in
 `Uncategorized`, which is a defect, not a default.
 
-**No run records.** The mixer writes a `Deployment` object after each run unless told not to; every
+**No run records.** The proteus writes a `Deployment` object after each run unless told not to; every
 package here passes `--no-record`, because those records accumulated in the browser and told nobody
 anything. Provenance is kept where it belongs: `_private.managedBy` on each object says which script
 owns it.

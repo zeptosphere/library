@@ -16,10 +16,10 @@
     "urn:dev:library:sensor:kiln",
     "urn:dev:library:sensor:press"
   ],
-  "mixer": {
-    "setup": "mixer/setup.mix",
-    "reset": "mixer/reset.sh",
-    "remove": "mixer/remove.sh"
+  "proteus": {
+    "setup": "proteus/setup.proteus",
+    "reset": "proteus/reset.sh",
+    "remove": "proteus/remove.sh"
   },
   "apps": [
     {
@@ -35,7 +35,7 @@
   ],
   "requires": {
     "server": "morpheus",
-    "mixer": "v0.1.0",
+    "proteus": "v0.1.0",
     "external": []
   }
 }
