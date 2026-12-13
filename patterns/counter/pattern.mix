@@ -13,7 +13,8 @@ define counter = "urn:dev:pattern:counter"
 ensure counter {
   "@context": "https://sodea.org/context/1",
   "@type": "Counter",
-  "slug": "pattern-counter",
+  "category": "patterns",
+  "slug": "counter",
   "title": "Counter",
   "value": { "$keep": 0 },
   "calls": { "$keep": 0 }

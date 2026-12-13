@@ -12,7 +12,8 @@ define factory = "urn:dev:pattern:factory"
 ensure factory {
   "@context": "https://sodea.org/context/1",
   "@type": "Factory",
-  "slug": "pattern-factory",
+  "category": "patterns",
+  "slug": "factory",
   "title": "Factory",
   "minted": { "$keep": [] }
 }
@@ -25,6 +26,8 @@ def run(obj, params, save, load, delete):
         "@context": "https://sodea.org/context/1",
         "@id": identity,
         "@type": "Minted",
+        "category": "patterns",
+        "slug": "minted-" + name,
         "title": name,
         "madeBy": obj.get("@id"),
     }

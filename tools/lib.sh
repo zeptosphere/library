@@ -19,7 +19,7 @@ if [ -z "${MIXER:-}" ]; then
   for candidate in \
       "${QUICKSTART:-$HOME/quickstart}/vendor/provisioning/mixer/mixer.js" \
       "$HOME/dev/quickstart/vendor/provisioning/mixer/mixer.js" \
-      "$ROOT/vendor/provisioning/mixer/mixer.js" \
+      ${ROOT:+"$ROOT/vendor/provisioning/mixer/mixer.js"} \
       "$HOME/Library/CloudStorage/Dropbox/quickstart/vendor/provisioning/mixer/mixer.js"; do
     [ -f "$candidate" ] && MIXER="$candidate" && break
   done
@@ -34,6 +34,9 @@ lib_check() {
   curl -sf "$BASE/health/ready" >/dev/null || lib_fail "no server at $BASE"
 }
 
+# --no-record: the mixer otherwise leaves a Deployment object in the space for every run, which fills
+# the object browser with run records that nobody reads. Ownership is already recorded on each object
+# in `_private.managedBy`, so the ledger is redundant here.
 lib_provision() {   # lib_provision <example-dir>
   local dir="$1"
   local script="$dir/mixer/setup.mix"
@@ -44,12 +47,12 @@ lib_provision() {   # lib_provision <example-dir>
     local tmp
     tmp="$(mktemp -t setup).mix"
     sed "s|__BASE__|$BASE|g" "$script" > "$tmp"
-    node "$MIXER" "$tmp" "$BASE" --key="$KEY" --script=setup
+    node "$MIXER" "$tmp" "$BASE" --key="$KEY" --script=setup --no-record
     local status=$?
     rm -f "$tmp"
     return $status
   fi
-  node "$MIXER" "$script" "$BASE" --key="$KEY"
+  node "$MIXER" "$script" "$BASE" --key="$KEY" --no-record
 }
 
 lib_remove() {      # lib_remove <example-dir>

@@ -16,7 +16,8 @@ define portfolio = "urn:dev:ecosystem:board:portfolio"
 ensure board {
   "@context": "https://sodea.org/context/1",
   "@type": "Board",
-  "slug": "monitoring-board",
+  "category": "monitoring-environment",
+  "slug": "board",
   "title": "Operations board",
   "sensors": { "$keep": ["urn:dev:library:sensor:kiln", "urn:dev:library:sensor:press"] },
   "feeds": { "$keep": ["urn:dev:library:feed:cargo", "urn:dev:library:feed:automation"] },

@@ -23,8 +23,9 @@ define a6 = "urn:dev:library:activity:page"
 ensure classId {
   "@context": "https://sodea.org/context/1",
   "@type": "Class",
+  "category": "projects",
   "title": "Activity",
-  "slug": "projects-activity",
+  "slug": "class-activity",
   "description": "The structure an Activity entity is expected to have. A class is an entity: it has an identity, a version, and a hook that can check others against it.",
   "required": { "$keep": ["title", "status"] },
   "statuses": { "$keep": ["todo", "doing", "done"] },
@@ -42,8 +43,9 @@ ensure classId {
 ensure projectId {
   "@context": "https://sodea.org/context/1",
   "@type": "Project",
+  "category": "projects",
   "title": "Ship Library v0.1",
-  "slug": "projects-ship-library",
+  "slug": "ship-library",
   "status": "open",
   "note": "Three examples, one ecosystem, and a packaging format that the next eight examples can follow.",
   "activities": { "$keep": ["urn:dev:library:activity:format", "urn:dev:library:activity:notes", "urn:dev:library:activity:mindmap", "urn:dev:library:activity:projects", "urn:dev:library:activity:ecosystem", "urn:dev:library:activity:page"] }
@@ -52,8 +54,9 @@ ensure projectId {
 ensure a1 {
   "@context": "https://sodea.org/context/1",
   "@type": "Activity",
+  "category": "projects",
   "title": "Fix the packaging format",
-  "slug": "projects-format",
+  "slug": "format",
   "status": { "$keep": "done" },
   "deadline": { "$keep": "2026-12-13" },
   "dependsOn": { "$keep": [] },
@@ -63,8 +66,9 @@ ensure a1 {
 ensure a2 {
   "@context": "https://sodea.org/context/1",
   "@type": "Activity",
+  "category": "projects",
   "title": "Package Notes",
-  "slug": "projects-notes",
+  "slug": "notes",
   "status": { "$keep": "done" },
   "deadline": { "$keep": "2026-12-14" },
   "dependsOn": { "$keep": ["urn:dev:library:activity:format"] },
@@ -74,8 +78,9 @@ ensure a2 {
 ensure a3 {
   "@context": "https://sodea.org/context/1",
   "@type": "Activity",
+  "category": "projects",
   "title": "Package Mind Map",
-  "slug": "projects-mindmap",
+  "slug": "mindmap",
   "status": { "$keep": "doing" },
   "deadline": { "$keep": "2026-12-15" },
   "dependsOn": { "$keep": ["urn:dev:library:activity:format"] },
@@ -85,8 +90,9 @@ ensure a3 {
 ensure a4 {
   "@context": "https://sodea.org/context/1",
   "@type": "Activity",
+  "category": "projects",
   "title": "Package Projects",
-  "slug": "projects-projects",
+  "slug": "projects",
   "status": { "$keep": "todo" },
   "deadline": { "$keep": "2026-12-16" },
   "dependsOn": { "$keep": ["urn:dev:library:activity:format"] },
@@ -96,8 +102,9 @@ ensure a4 {
 ensure a5 {
   "@context": "https://sodea.org/context/1",
   "@type": "Activity",
+  "category": "projects",
   "title": "Wire the personal workspace ecosystem",
-  "slug": "projects-ecosystem",
+  "slug": "ecosystem",
   "status": { "$keep": "todo" },
   "deadline": { "$keep": "2026-12-18" },
   "dependsOn": { "$keep": ["urn:dev:library:activity:notes", "urn:dev:library:activity:mindmap", "urn:dev:library:activity:projects"] },
@@ -107,8 +114,9 @@ ensure a5 {
 ensure a6 {
   "@context": "https://sodea.org/context/1",
   "@type": "Activity",
+  "category": "projects",
   "title": "Publish the Library page",
-  "slug": "projects-page",
+  "slug": "page",
   "status": { "$keep": "todo" },
   "deadline": { "$keep": "2026-12-19" },
   "dependsOn": { "$keep": ["urn:dev:library:activity:ecosystem"] },

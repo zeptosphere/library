@@ -10,7 +10,8 @@ define clock = "urn:dev:pattern:clock"
 ensure clock {
   "@context": "https://sodea.org/context/1",
   "@type": "Clock",
-  "slug": "pattern-clock",
+  "category": "patterns",
+  "slug": "clock",
   "title": "Clock",
   "ticks": { "$keep": 0 },
   "_private": { "schedule": { "hook": "onTick", "interval": "10s" } }

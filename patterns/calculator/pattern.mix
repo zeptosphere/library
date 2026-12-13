@@ -12,7 +12,8 @@ define calc = "urn:dev:pattern:calculator"
 ensure calc {
   "@context": "https://sodea.org/context/1",
   "@type": "Calculator",
-  "slug": "pattern-calculator",
+  "category": "patterns",
+  "slug": "calculator",
   "title": "Invoice lines",
   "currency": { "$keep": "EUR" },
   "items": {

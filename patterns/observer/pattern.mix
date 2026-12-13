@@ -13,7 +13,8 @@ define observer = "urn:dev:pattern:observer"
 ensure observer {
   "@context": "https://sodea.org/context/1",
   "@type": "Observer",
-  "slug": "pattern-observer",
+  "category": "patterns",
+  "slug": "observer",
   "title": "Observer",
   "seen": { "$keep": 0 },
   "lastEvent": { "$keep": null },

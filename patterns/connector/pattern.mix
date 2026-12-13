@@ -15,7 +15,8 @@ define conn = "urn:dev:pattern:connector"
 ensure conn {
   "@context": "https://sodea.org/context/1",
   "@type": "Connector",
-  "slug": "pattern-connector",
+  "category": "patterns",
+  "slug": "connector",
   "title": "Connector",
   "url": { "$keep": "https://example.org" },
   "snippet": { "$keep": "" },

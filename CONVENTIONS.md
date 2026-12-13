@@ -89,3 +89,25 @@ HTTP. That is deliberate — the example should be about the entities, not about
 Multi-server examples, federation, and ONE Record. Governance appears only as the `delegate` pattern,
 which demonstrates entity-level access rules; an example of a shared ecosystem with several
 independent authorities is a later release.
+
+## Filing: how an object is named and where it appears
+
+The object browser groups by an object's `category`, and falls back to the first segment of the slug when
+there is none. A space where every entity shares one namespace and one flat set of slugs therefore
+looks like a heap, which is what the first version of these examples produced.
+
+Two rules, applied to every entity in the Library:
+
+1. **`category` is the package.** `notes`, `mind-map`, `projects`, `news-monitor`, `portfolio-monitor`,
+   `sensor-monitor`, `personal-workspace`, `monitoring-environment`, `patterns`. It is the folder.
+2. **`slug` is the name inside the package.** Short, lower case, hyphenated, no prefix from the category,
+   unique within the space: `welcome`, `kiln`, `ship-library`, `equity-a`.
+
+An entity created by a hook sets both itself — the article a feed poll creates is filed under
+`news-monitor`, the object a factory mints under `patterns`. A new object with neither lands in
+`Uncategorized`, which is a defect, not a default.
+
+**No run records.** The mixer writes a `Deployment` object after each run unless told not to; every
+package here passes `--no-record`, because those records accumulated in the browser and told nobody
+anything. Provenance is kept where it belongs: `_private.managedBy` on each object says which script
+owns it.

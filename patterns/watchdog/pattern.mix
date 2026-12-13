@@ -12,7 +12,8 @@ define dog = "urn:dev:pattern:watchdog"
 ensure dog {
   "@context": "https://sodea.org/context/1",
   "@type": "Watchdog",
-  "slug": "pattern-watchdog",
+  "category": "patterns",
+  "slug": "watchdog",
   "title": "Watchdog",
   "watches": { "$keep": "urn:dev:pattern:clock" },
   "expect": { "$keep": "Clock" },

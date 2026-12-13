@@ -15,7 +15,8 @@ define pat  = "urn:dev:library:topic:patterns"
 ensure root {
   "@context": "https://sodea.org/context/1",
   "@type": "Topic",
-  "slug": "mindmap-library",
+  "category": "mind-map",
+  "slug": "library",
   "title": { "$keep": "Library" },
   "body": { "$keep": "Reproducible environments rather than code samples." },
   "x": { "$keep": 0 },
@@ -26,7 +27,8 @@ ensure root {
 ensure ex {
   "@context": "https://sodea.org/context/1",
   "@type": "Topic",
-  "slug": "mindmap-examples",
+  "category": "mind-map",
+  "slug": "examples",
   "title": { "$keep": "Examples" },
   "body": { "$keep": "Complete applications: notes, mind map, projects." },
   "x": { "$keep": -300 },
@@ -37,7 +39,8 @@ ensure ex {
 ensure eco {
   "@context": "https://sodea.org/context/1",
   "@type": "Topic",
-  "slug": "mindmap-ecosystems",
+  "category": "mind-map",
+  "slug": "ecosystems",
   "title": { "$keep": "Ecosystems" },
   "body": { "$keep": "Applications sharing one collection of entities." },
   "x": { "$keep": 0 },
@@ -48,7 +51,8 @@ ensure eco {
 ensure pat {
   "@context": "https://sodea.org/context/1",
   "@type": "Topic",
-  "slug": "mindmap-patterns",
+  "category": "mind-map",
+  "slug": "patterns",
   "title": { "$keep": "Patterns" },
   "body": { "$keep": "Single-capability entities: a counter, a clock, a watchdog." },
   "x": { "$keep": 300 },

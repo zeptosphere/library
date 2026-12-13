@@ -46,6 +46,18 @@ for pkg in "${order[@]}"; do
   fi
 done
 
+# The patterns are single-capability entities rather than applications, but they belong in a full
+# installation: they are what Guided Discovery and conformance work will draw on.
+for dir in patterns/*/; do
+  [ -f "$dir/pattern.mix" ] || continue
+  printf '%-34s ' "$dir"
+  if node "$MIXER" "$dir/pattern.mix" "$BASE" --key="$KEY" --no-record >/tmp/lib-prov.log 2>&1; then
+    printf 'ok\n'
+  else
+    printf 'FAILED\n'; tail -3 /tmp/lib-prov.log | sed 's/^/    /'; fail=$((fail+1))
+  fi
+done
+
 echo
 if [ "$fail" -eq 0 ]; then
   echo "All packages provisioned into $BASE"

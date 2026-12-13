@@ -13,7 +13,8 @@ define line3 = "urn:dev:pattern:aggregate:line-3"
 ensure line1 {
   "@context": "https://sodea.org/context/1",
   "@type": "LineItem",
-  "slug": "pattern-line-1",
+  "category": "patterns",
+  "slug": "line-1",
   "title": "Hardware",
   "amount": { "$keep": 1200.0 }
 }
@@ -21,7 +22,8 @@ ensure line1 {
 ensure line2 {
   "@context": "https://sodea.org/context/1",
   "@type": "LineItem",
-  "slug": "pattern-line-2",
+  "category": "patterns",
+  "slug": "line-2",
   "title": "Software",
   "amount": { "$keep": 300.0 }
 }
@@ -29,7 +31,8 @@ ensure line2 {
 ensure line3 {
   "@context": "https://sodea.org/context/1",
   "@type": "LineItem",
-  "slug": "pattern-line-3",
+  "category": "patterns",
+  "slug": "line-3",
   "title": "Support",
   "amount": { "$keep": 150.0 }
 }
@@ -37,7 +40,8 @@ ensure line3 {
 ensure parent {
   "@context": "https://sodea.org/context/1",
   "@type": "Aggregate",
-  "slug": "pattern-aggregate",
+  "category": "patterns",
+  "slug": "aggregate",
   "title": "Budget",
   "items": { "$keep": ["urn:dev:pattern:aggregate:line-1", "urn:dev:pattern:aggregate:line-2", "urn:dev:pattern:aggregate:line-3"] }
 }

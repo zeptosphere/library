@@ -13,7 +13,8 @@ define bad = "urn:dev:pattern:person:incomplete"
 ensure classPerson {
   "@context": "https://sodea.org/context/1",
   "@type": "Class",
-  "slug": "pattern-class-person",
+  "category": "patterns",
+  "slug": "class-person",
   "title": "Person",
   "required": { "$keep": ["name", "email"] },
   "fields": { "$keep": { "name": "the person's name", "email": "an address that reaches them" } }
@@ -22,7 +23,8 @@ ensure classPerson {
 ensure good {
   "@context": "https://sodea.org/context/1",
   "@type": "Person",
-  "slug": "pattern-person-complete",
+  "category": "patterns",
+  "slug": "person-complete",
   "name": "Jean Sibelius",
   "email": "jean@example.org"
 }
@@ -30,7 +32,8 @@ ensure good {
 ensure bad {
   "@context": "https://sodea.org/context/1",
   "@type": "Person",
-  "slug": "pattern-person-incomplete",
+  "category": "patterns",
+  "slug": "person-incomplete",
   "name": "Someone"
 }
 

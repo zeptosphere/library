@@ -20,7 +20,8 @@ define projectT  = "urn:dev:ecosystem:topic:a-project"
 ensure root {
   "@context": "https://sodea.org/context/1",
   "@type": "Topic",
-  "slug": "personal-workspace",
+  "category": "personal-workspace",
+  "slug": "root",
   "title": { "$keep": "Personal workspace" },
   "body": { "$keep": "One space, three applications. Each node below represents an entity authored somewhere else." },
   "x": { "$keep": 0 },
@@ -31,7 +32,8 @@ ensure root {
 ensure noteT {
   "@context": "https://sodea.org/context/1",
   "@type": "Topic",
-  "slug": "personal-workspace-note",
+  "category": "personal-workspace",
+  "slug": "a-note",
   "title": { "$keep": "A note, seen from the map" },
   "note": { "$keep": "Authored in Notes" },
   "represents": { "$keep": "urn:dev:library:note:how-this-works" },
@@ -43,7 +45,8 @@ ensure noteT {
 ensure activityT {
   "@context": "https://sodea.org/context/1",
   "@type": "Topic",
-  "slug": "personal-workspace-activity",
+  "category": "personal-workspace",
+  "slug": "an-activity",
   "title": { "$keep": "An activity, seen from the map" },
   "note": { "$keep": "Authored in Projects" },
   "represents": { "$keep": "urn:dev:library:activity:ecosystem" },
@@ -55,7 +58,8 @@ ensure activityT {
 ensure projectT {
   "@context": "https://sodea.org/context/1",
   "@type": "Topic",
-  "slug": "personal-workspace-project",
+  "category": "personal-workspace",
+  "slug": "a-project",
   "title": { "$keep": "A project, seen from the map" },
   "note": { "$keep": "Authored in Projects" },
   "represents": { "$keep": "urn:dev:library:project:library" },

@@ -27,7 +27,8 @@ define monitor  = "urn:dev:library:monitor:drift"
 ensure eqA {
   "@context": "https://sodea.org/context/1",
   "@type": "Instrument",
-  "slug": "instrument-equity-a",
+  "category": "portfolio-monitor",
+  "slug": "equity-a",
   "title": "Northwind Infrastructure",
   "symbol": { "$keep": "NWI" },
   "currency": { "$keep": "EUR" },
@@ -39,7 +40,8 @@ ensure eqA {
 ensure eqB {
   "@context": "https://sodea.org/context/1",
   "@type": "Instrument",
-  "slug": "instrument-equity-b",
+  "category": "portfolio-monitor",
+  "slug": "equity-b",
   "title": "Meridian Logistics",
   "symbol": { "$keep": "MLG" },
   "currency": { "$keep": "EUR" },
@@ -51,7 +53,8 @@ ensure eqB {
 ensure bond {
   "@context": "https://sodea.org/context/1",
   "@type": "Instrument",
-  "slug": "instrument-bond",
+  "category": "portfolio-monitor",
+  "slug": "bond",
   "title": "Euro government 2032",
   "symbol": { "$keep": "EGB32" },
   "currency": { "$keep": "EUR" },
@@ -63,7 +66,8 @@ ensure bond {
 ensure market {
   "@context": "https://sodea.org/context/1",
   "@type": "Market",
-  "slug": "market-euronext",
+  "category": "portfolio-monitor",
+  "slug": "market",
   "title": "Simulated market",
   "instruments": { "$keep": ["urn:dev:library:instrument:equity-a", "urn:dev:library:instrument:equity-b", "urn:dev:library:instrument:bond"] },
   "ticks": { "$keep": 0 },
@@ -95,6 +99,7 @@ def run(obj, params, save, load, delete):
 ensure holdA {
   "@context": "https://sodea.org/context/1",
   "@type": "Holding",
+  "category": "portfolio-monitor",
   "slug": "holding-nwi",
   "title": "Northwind",
   "instrument": { "$keep": "urn:dev:library:instrument:equity-a" },
@@ -105,6 +110,7 @@ ensure holdA {
 ensure holdB {
   "@context": "https://sodea.org/context/1",
   "@type": "Holding",
+  "category": "portfolio-monitor",
   "slug": "holding-mlg",
   "title": "Meridian",
   "instrument": { "$keep": "urn:dev:library:instrument:equity-b" },
@@ -115,6 +121,7 @@ ensure holdB {
 ensure holdC {
   "@context": "https://sodea.org/context/1",
   "@type": "Holding",
+  "category": "portfolio-monitor",
   "slug": "holding-egb",
   "title": "Euro government 2032",
   "instrument": { "$keep": "urn:dev:library:instrument:bond" },
@@ -125,7 +132,8 @@ ensure holdC {
 ensure port {
   "@context": "https://sodea.org/context/1",
   "@type": "Portfolio",
-  "slug": "portfolio-main",
+  "category": "portfolio-monitor",
+  "slug": "main",
   "title": "Personal portfolio",
   "currency": { "$keep": "EUR" },
   "holdings": { "$keep": ["urn:dev:library:holding:a", "urn:dev:library:holding:b", "urn:dev:library:holding:c"] },
@@ -171,6 +179,7 @@ def run(obj, params, save, load, delete):
 ensure monitor {
   "@context": "https://sodea.org/context/1",
   "@type": "Monitor",
+  "category": "portfolio-monitor",
   "slug": "monitor-drift",
   "title": "Portfolio drift",
   "subject": { "$keep": "urn:dev:library:portfolio:main" },

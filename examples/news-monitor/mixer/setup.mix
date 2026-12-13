@@ -20,7 +20,8 @@ define tech  = "urn:dev:library:feed:automation"
 ensure cargo {
   "@context": "https://sodea.org/context/1",
   "@type": "Feed",
-  "slug": "feed-cargo",
+  "category": "news-monitor",
+  "slug": "cargo",
   "title": "Air cargo briefing",
   "url": "__BASE__/feed/sample-feed.json",
   "filter": { "$keep": "cargo" },
@@ -83,6 +84,8 @@ def run(obj, params, save, load, delete):
             "guid": guid,
             "captured": datetime_now().isoformat(timespec="seconds")
         }
+        article["category"] = "news-monitor"
+        article["slug"] = str(item.get("slug") or guid)[:60].replace("/", "-").replace(" ", "-")
         save(article)
         seen.append(guid)
         if identity not in kept:
@@ -102,7 +105,8 @@ def run(obj, params, save, load, delete):
 ensure tech {
   "@context": "https://sodea.org/context/1",
   "@type": "Feed",
-  "slug": "feed-automation",
+  "category": "news-monitor",
+  "slug": "automation",
   "title": "Automation notes",
   "url": "__BASE__/feed/sample-feed.json",
   "filter": { "$keep": "agent" },
@@ -163,6 +167,8 @@ def run(obj, params, save, load, delete):
             "guid": guid,
             "captured": datetime_now().isoformat(timespec="seconds")
         }
+        article["category"] = "news-monitor"
+        article["slug"] = str(item.get("slug") or guid)[:60].replace("/", "-").replace(" ", "-")
         save(article)
         seen.append(guid)
         if identity not in kept:
