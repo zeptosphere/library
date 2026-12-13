@@ -1,0 +1,65 @@
+// The personal workspace — three applications over one collection of entities.
+//
+//   node ../../tools/mixer.js ecosystems/personal-workspace/mixer/setup.mix http://127.0.0.1:5070 --key=dev-key-123
+//
+// Run examples/notes, examples/mind-map and examples/projects first. This script adds topics that
+// *represent* entities those applications created: a note, an activity, a project. The map shows
+// the entity itself, by reference — not a copy — so editing the note in Notes changes what the map
+// displays.
+//
+// This is the demonstration the ecosystem exists for: three applications, one space, no
+// synchronisation between them.
+
+namespace urn:dev:ecosystem
+
+define root      = "urn:dev:ecosystem:topic:workspace"
+define noteT     = "urn:dev:ecosystem:topic:a-note"
+define activityT = "urn:dev:ecosystem:topic:an-activity"
+define projectT  = "urn:dev:ecosystem:topic:a-project"
+
+ensure root {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Topic",
+  "slug": "personal-workspace",
+  "title": { "$keep": "Personal workspace" },
+  "body": { "$keep": "One space, three applications. Each node below represents an entity authored somewhere else." },
+  "x": { "$keep": 0 },
+  "y": { "$keep": -140 },
+  "children": { "$keep": ["urn:dev:ecosystem:topic:a-note", "urn:dev:ecosystem:topic:an-activity", "urn:dev:ecosystem:topic:a-project"] }
+}
+
+ensure noteT {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Topic",
+  "slug": "personal-workspace-note",
+  "title": { "$keep": "A note, seen from the map" },
+  "note": { "$keep": "Authored in Notes" },
+  "represents": { "$keep": "urn:dev:library:note:how-this-works" },
+  "x": { "$keep": -300 },
+  "y": { "$keep": 40 },
+  "parents": { "$keep": ["urn:dev:ecosystem:topic:workspace"] }
+}
+
+ensure activityT {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Topic",
+  "slug": "personal-workspace-activity",
+  "title": { "$keep": "An activity, seen from the map" },
+  "note": { "$keep": "Authored in Projects" },
+  "represents": { "$keep": "urn:dev:library:activity:ecosystem" },
+  "x": { "$keep": 0 },
+  "y": { "$keep": 40 },
+  "parents": { "$keep": ["urn:dev:ecosystem:topic:workspace"] }
+}
+
+ensure projectT {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Topic",
+  "slug": "personal-workspace-project",
+  "title": { "$keep": "A project, seen from the map" },
+  "note": { "$keep": "Authored in Projects" },
+  "represents": { "$keep": "urn:dev:library:project:library" },
+  "x": { "$keep": 300 },
+  "y": { "$keep": 40 },
+  "parents": { "$keep": ["urn:dev:ecosystem:topic:workspace"] }
+}

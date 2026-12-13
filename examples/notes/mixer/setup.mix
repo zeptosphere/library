@@ -1,0 +1,39 @@
+// Notes — three notes to start from: an identity each, a body, tags, and a history that the
+// server keeps for every change.
+//
+//   node ../../tools/mixer.js examples/notes/mixer/setup.mix http://127.0.0.1:5070 --key=dev-key-123
+//
+// $keep means a re-run never overwrites what you have written in the application.
+
+namespace urn:dev:library
+
+define welcome = "urn:dev:library:note:welcome"
+define howto   = "urn:dev:library:note:how-this-works"
+define first   = "urn:dev:library:note:your-first-note"
+
+ensure welcome {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Note",
+  "slug": "notes-welcome",
+  "title": { "$keep": "Welcome" },
+  "tags": { "$keep": ["library", "start"] },
+  "body": { "$keep": "This note is an entity, not a row in this application.\n\nClose Notes and open it again: the note is still here, with its history. Open the Mind Map and it can show the same note. Nothing was copied to make that happen." }
+}
+
+ensure howto {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Note",
+  "slug": "notes-how-this-works",
+  "title": { "$keep": "How this example is put together" },
+  "tags": { "$keep": ["library", "notes"] },
+  "body": { "$keep": "The application reads and writes Note entities over HTTP. It holds no database.\n\nEvery save is a PUT of the whole object, and the server keeps the previous versions — so the history you see beside a note is the server's, not the application's." }
+}
+
+ensure first {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Note",
+  "slug": "notes-your-first-note",
+  "title": { "$keep": "Your first note" },
+  "tags": { "$keep": ["library"] },
+  "body": { "$keep": "Write here. Then use mixer/reset.sh to see what a deliberate reset does — and notice that it touches only the notes this example declares." }
+}

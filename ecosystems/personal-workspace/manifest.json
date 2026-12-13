@@ -1,0 +1,34 @@
+{
+  "name": "personal-workspace",
+  "version": "0.1.0",
+  "summary": "Three applications over one collection of entities: notes, a mind map, and a project.",
+  "demonstrates": [
+    "shared entities",
+    "application independence",
+    "alternative representation"
+  ],
+  "requires_examples": [
+    "notes",
+    "mind-map",
+    "projects"
+  ],
+  "types": [
+    "Topic"
+  ],
+  "entities": [
+    "urn:dev:ecosystem:topic:workspace",
+    "urn:dev:ecosystem:topic:a-note",
+    "urn:dev:ecosystem:topic:an-activity",
+    "urn:dev:ecosystem:topic:a-project"
+  ],
+  "mixer": {
+    "setup": "mixer/setup.mix",
+    "reset": "mixer/reset.sh",
+    "remove": "mixer/remove.sh"
+  },
+  "requires": {
+    "server": "morpheus",
+    "mixer": "v0.1.0",
+    "external": []
+  }
+}

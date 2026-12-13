@@ -1,0 +1,38 @@
+// Calculator — a computed property that belongs to the entity, not to a client.
+//
+//   curl -X POST .../objects/urn:dev:pattern:calculator/hooks/total \
+//        -H 'X-API-Key: dev-key-123' -H 'Content-Type: application/json' -d '{}'
+//
+// Change items with a PUT and ask again: the same code runs, wherever the request came from.
+
+namespace urn:dev:pattern
+
+define calc = "urn:dev:pattern:calculator"
+
+ensure calc {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Calculator",
+  "slug": "pattern-calculator",
+  "title": "Invoice lines",
+  "currency": { "$keep": "EUR" },
+  "items": {
+    "$keep": [
+      { "description": "Packaging", "quantity": 2, "unitPrice": 120.0 },
+      { "description": "Delivery", "quantity": 1, "unitPrice": 45.5 }
+    ]
+  }
+}
+
+hook calc.total: python
+def run(obj, params, save, load, delete):
+    total = 0.0
+    lines = 0
+    for item in (obj.get("items") or []):
+        quantity = float(item.get("quantity") or 0)
+        price = float(item.get("unitPrice") or 0)
+        total = total + quantity * price
+        lines = lines + 1
+    obj["total"] = total
+    obj["lines"] = lines
+    save(obj)
+    return {"total": total, "lines": lines, "currency": obj.get("currency")}

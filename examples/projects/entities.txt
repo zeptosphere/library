@@ -1,0 +1,8 @@
+urn:dev:library:project:library
+urn:dev:library:class:activity
+urn:dev:library:activity:format
+urn:dev:library:activity:notes
+urn:dev:library:activity:mindmap
+urn:dev:library:activity:projects
+urn:dev:library:activity:ecosystem
+urn:dev:library:activity:page

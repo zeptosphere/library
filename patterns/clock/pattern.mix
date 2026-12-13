@@ -1,0 +1,23 @@
+// Clock — scheduled execution: the entity ticks without anyone asking.
+//
+// The server runs `onTick` every ten seconds while the entity carries the schedule. Stop the
+// server and start it again: the count continues, because it is state of the entity.
+
+namespace urn:dev:pattern
+
+define clock = "urn:dev:pattern:clock"
+
+ensure clock {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Clock",
+  "slug": "pattern-clock",
+  "title": "Clock",
+  "ticks": { "$keep": 0 },
+  "_private": { "schedule": { "hook": "onTick", "interval": "10s" } }
+}
+
+hook clock.onTick: python
+def run(obj, params, save, load, delete):
+    obj["ticks"] = int(obj.get("ticks") or 0) + 1
+    save(obj)
+    return {"ticks": obj["ticks"]}

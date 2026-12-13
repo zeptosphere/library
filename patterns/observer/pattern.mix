@@ -1,0 +1,31 @@
+// Observer — one entity reacts to an event published in the space.
+//
+//   curl -X POST http://127.0.0.1:5070/events \
+//        -H 'X-API-Key: dev-key-123' -H 'Content-Type: application/json' \
+//        -d '{"eventType": "Ping", "payload": {"from": "a test"}}'
+//
+// The subscription lives on the entity; the publisher knows nothing about the observer.
+
+namespace urn:dev:pattern
+
+define observer = "urn:dev:pattern:observer"
+
+ensure observer {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Observer",
+  "slug": "pattern-observer",
+  "title": "Observer",
+  "seen": { "$keep": 0 },
+  "lastEvent": { "$keep": null },
+  "lastPayload": { "$keep": {} }
+}
+
+hook observer.onEvent: python
+def run(obj, params, save, load, delete):
+    obj["seen"] = int(obj.get("seen") or 0) + 1
+    obj["lastEvent"] = params.get("eventType") or obj.get("lastEvent")
+    obj["lastPayload"] = params.get("payload") or params
+    save(obj)
+    return {"seen": obj["seen"]}
+
+subscribe observer.onEvent = Ping

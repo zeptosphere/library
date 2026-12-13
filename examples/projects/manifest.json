@@ -1,0 +1,42 @@
+{
+  "name": "projects",
+  "version": "0.1.0",
+  "summary": "Activities, dependencies, deadlines and progress \u2014 computed by the project entity, not the application.",
+  "demonstrates": [
+    "emergent structure",
+    "class objects",
+    "aggregation",
+    "interdependent behaviour",
+    "scheduling"
+  ],
+  "types": [
+    "Project",
+    "Activity",
+    "Class"
+  ],
+  "entities": [
+    "urn:dev:library:project:library",
+    "urn:dev:library:class:activity",
+    "urn:dev:library:activity:format",
+    "urn:dev:library:activity:notes",
+    "urn:dev:library:activity:mindmap",
+    "urn:dev:library:activity:projects",
+    "urn:dev:library:activity:ecosystem",
+    "urn:dev:library:activity:page"
+  ],
+  "mixer": {
+    "setup": "mixer/setup.mix",
+    "reset": "mixer/reset.sh",
+    "remove": "mixer/remove.sh"
+  },
+  "app": {
+    "entry": "app/index.html",
+    "mount": "projects",
+    "query": ""
+  },
+  "requires": {
+    "server": "morpheus",
+    "mixer": "v0.1.0",
+    "external": []
+  }
+}

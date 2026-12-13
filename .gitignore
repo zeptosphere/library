@@ -1,0 +1,9 @@
+# Local state
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+
+# A space, if someone installs one beside the examples
+data/
+.venv/

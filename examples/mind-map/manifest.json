@@ -1,0 +1,34 @@
+{
+  "name": "mind-map",
+  "version": "0.1.0",
+  "summary": "Entities as a graph, with positions as data and topics that can represent entities authored elsewhere.",
+  "demonstrates": [
+    "relationships",
+    "discovery",
+    "alternative representation"
+  ],
+  "types": [
+    "Topic"
+  ],
+  "entities": [
+    "urn:dev:library:topic:library",
+    "urn:dev:library:topic:examples",
+    "urn:dev:library:topic:ecosystems",
+    "urn:dev:library:topic:patterns"
+  ],
+  "mixer": {
+    "setup": "mixer/setup.mix",
+    "reset": "mixer/reset.sh",
+    "remove": "mixer/remove.sh"
+  },
+  "app": {
+    "entry": "app/index.html",
+    "mount": "mindmap",
+    "query": "?type=Topic"
+  },
+  "requires": {
+    "server": "morpheus",
+    "mixer": "v0.1.0",
+    "external": []
+  }
+}

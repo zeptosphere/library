@@ -1,0 +1,37 @@
+// Factory — a hook that creates another entity, with a stable identity of its own.
+//
+//   curl -X POST .../objects/urn:dev:pattern:factory/hooks/mint \
+//        -H 'X-API-Key: dev-key-123' -H 'Content-Type: application/json' -d '{"name": "second"}'
+//
+// The new entity is not owned by the caller and does not need the caller to exist afterwards.
+
+namespace urn:dev:pattern
+
+define factory = "urn:dev:pattern:factory"
+
+ensure factory {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Factory",
+  "slug": "pattern-factory",
+  "title": "Factory",
+  "minted": { "$keep": [] }
+}
+
+hook factory.mint: python
+def run(obj, params, save, load, delete):
+    name = params.get("name") or "child"
+    identity = "urn:dev:pattern:minted:" + name
+    child = {
+        "@context": "https://sodea.org/context/1",
+        "@id": identity,
+        "@type": "Minted",
+        "title": name,
+        "madeBy": obj.get("@id"),
+    }
+    save(child)
+    made = obj.get("minted") or []
+    if identity not in made:
+        made.append(identity)
+    obj["minted"] = made
+    save(obj)
+    return {"created": identity}

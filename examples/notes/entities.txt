@@ -1,0 +1,3 @@
+urn:dev:library:note:welcome
+urn:dev:library:note:how-this-works
+urn:dev:library:note:your-first-note

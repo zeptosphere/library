@@ -1,0 +1,34 @@
+// Counter — the smallest demonstration of state that changes through a method.
+//
+//   node ../../tools/mixer.js patterns/counter/pattern.mix http://127.0.0.1:5070 --key=dev-key-123
+//   curl -X POST http://127.0.0.1:5070/objects/urn:dev:pattern:counter/hooks/increment \
+//        -H 'X-API-Key: dev-key-123' -H 'Content-Type: application/json' -d '{"by": 3}'
+//
+// The value belongs to the entity. Two callers, in any language, see the same count.
+
+namespace urn:dev:pattern
+
+define counter = "urn:dev:pattern:counter"
+
+ensure counter {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Counter",
+  "slug": "pattern-counter",
+  "title": "Counter",
+  "value": { "$keep": 0 },
+  "calls": { "$keep": 0 }
+}
+
+hook counter.increment: python
+def run(obj, params, save, load, delete):
+    step = int(params.get("by") or 1)
+    obj["value"] = int(obj.get("value") or 0) + step
+    obj["calls"] = int(obj.get("calls") or 0) + 1
+    save(obj)
+    return {"value": obj["value"], "calls": obj["calls"]}
+
+hook counter.reset: python
+def run(obj, params, save, load, delete):
+    obj["value"] = 0
+    save(obj)
+    return {"value": 0}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f4f1ea" />
+<title>Projects — activities, dependencies and progress</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Projects</h1>
+    <span class="label" id="state"></span>
+  </div>
+  <div class="actions">
+    <button id="reload" type="button">reload</button>
+    <button id="newproject" type="button">new project</button>
+  </div>
+</header>
+
+<main>
+  <nav id="projects" aria-label="projects"></nav>
+
+  <section id="board" hidden>
+    <div class="project-head">
+      <input id="ptitle" class="ptitle" type="text" placeholder="project title" />
+      <div class="progress">
+        <div class="bar"><span id="bar"></span></div>
+        <span class="label" id="progress-label">0 of 0 done</span>
+      </div>
+    </div>
+    <p class="hint" id="progress-note"></p>
+
+    <table id="activities">
+      <thead>
+        <tr><th>activity</th><th>status</th><th>deadline</th><th>depends on</th><th></th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+
+    <form id="addrow" class="addrow">
+      <input id="atitle" type="text" placeholder="new activity" />
+      <input id="adeadline" type="date" />
+      <button type="submit">add</button>
+    </form>
+  </section>
+
+  <p id="empty" class="empty">No projects yet. Create one.</p>
+</main>
+
+<footer>
+  <span class="label">Morpheus</span>
+  <span class="hint" id="server"></span>
+  <span class="spacer"></span>
+  <span class="label" id="positions"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

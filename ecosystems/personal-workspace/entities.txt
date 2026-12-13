@@ -1,0 +1,4 @@
+urn:dev:ecosystem:topic:workspace
+urn:dev:ecosystem:topic:a-note
+urn:dev:ecosystem:topic:an-activity
+urn:dev:ecosystem:topic:a-project

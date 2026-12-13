@@ -1,0 +1,34 @@
+{
+  "name": "notes",
+  "version": "0.1.0",
+  "summary": "Persistent notes: identity, tags, history, and no database in the application.",
+  "demonstrates": [
+    "persistence",
+    "identity",
+    "history",
+    "application independence"
+  ],
+  "types": [
+    "Note"
+  ],
+  "entities": [
+    "urn:dev:library:note:welcome",
+    "urn:dev:library:note:how-this-works",
+    "urn:dev:library:note:your-first-note"
+  ],
+  "mixer": {
+    "setup": "mixer/setup.mix",
+    "reset": "mixer/reset.sh",
+    "remove": "mixer/remove.sh"
+  },
+  "app": {
+    "entry": "app/index.html",
+    "mount": "notes",
+    "query": ""
+  },
+  "requires": {
+    "server": "morpheus",
+    "mixer": "v0.1.0",
+    "external": []
+  }
+}
