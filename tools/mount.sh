@@ -36,6 +36,9 @@ want = [
     ("projects",         "examples/projects/app"),
     ("sensor-dashboard", "examples/sensor-monitor/app"),
     ("sensor-history",   "examples/sensor-monitor/app-history"),
+    ("finder",           "examples/activity-finder/app"),
+    ("research",         "examples/research-workspace/app"),
+    ("chain",            "ecosystems/intelligent-environment/app"),
     ("news",             "examples/news-monitor/app"),
     ("portfolio",        "examples/portfolio-monitor/app"),
     ("board",            "ecosystems/monitoring-environment/app"),
@@ -69,4 +72,5 @@ Then provision the examples you want, and open their pages:
 
   /notes/  /mindmap/?type=Topic  /projects/  /sensor-dashboard/  /sensor-history/
   /news/   /portfolio/           /board/
+  /finder/  /research/  /chain/
 EOF

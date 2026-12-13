@@ -1,0 +1,149 @@
+// Activity Finder — an entity that looks for things to do, creates an entity for each one it finds,
+// and keeps what it has already seen so a second look does not duplicate a first.
+//
+//   bash examples/activity-finder/proteus/provision.sh
+//
+// The catalogue is a recorded file served by the same server (assets/catalogue.json, mounted with the
+// application). Only the source is simulated: the discovery, the de-duplication, the creation of
+// entities and the scoring against someone's interests are all real object behaviour.
+//
+// The interesting part is not that it finds things. It is that finding something *creates an entity*
+// that survives the finder, the application and the agent that later reads it.
+
+namespace urn:dev:library
+
+define finder = "urn:dev:library:finder:activities"
+define reader = "urn:dev:library:profile:reader"
+
+// The finder: a catalogue to read, a list of what it has seen, and a schedule.
+ensure finder {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Finder",
+  "category": "activity-finder",
+  "slug": "activities",
+  "title": "Things worth doing",
+  "catalogue": "__BASE__/finder/catalogue.json",
+  "tags": { "$keep": ["walking", "music", "markets", "astronomy", "food"] },
+  "seen": { "$keep": [] },
+  "discovered": { "$keep": [] },
+  "polls": { "$keep": 0 },
+  "kept": { "$keep": 0 },
+  "skipped": { "$keep": 0 },
+  "lastRun": { "$keep": null },
+  "lastError": { "$keep": null },
+  "_private": { "schedule": { "hook": "onTick", "interval": "30s" } }
+}
+
+// The person's interests are an entity too, not configuration in an application. The finder reads it
+// when it decides what to keep, which is why marking an interest changes what it finds next time.
+ensure reader {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Reader",
+  "category": "activity-finder",
+  "slug": "reader",
+  "title": "The reader",
+  "interests": { "$keep": ["walking", "astronomy"] },
+  "marked": { "$keep": {} }
+}
+
+// Read the catalogue, create an Activity entity for each item not seen before, and score it against
+// the reader's interests at the moment it is found. A score written then stays then: changing your
+// interests later does not rewrite what already happened.
+hook finder.onTick: python
+def run(obj, params, save, load, delete):
+    url = params.get("url") or obj.get("catalogue")
+    try:
+        body = http_get(url)
+    except Exception as exc:
+        obj["lastError"] = str(exc)[:200]
+        save(obj)
+        return {"error": obj["lastError"]}
+    data = json.loads(body) if isinstance(body, str) else body
+    items = data.get("items") or []
+    interests = []
+    profile = load("urn:dev:library:profile:reader")
+    if isinstance(profile, dict):
+        interests = [str(t).lower() for t in (profile.get("interests") or [])]
+    seen = obj.get("seen") or []
+    found = obj.get("discovered") or []
+    kept = int(obj.get("kept") or 0)
+    skipped = int(obj.get("skipped") or 0)
+    new = 0
+    for item in items:
+        source_id = str(item.get("id") or item.get("title") or "").strip()
+        if not source_id:
+            continue
+        if source_id in seen:
+            continue
+        tags = [str(t).lower() for t in (item.get("tags") or [])]
+        score = 0
+        for tag in tags:
+            if tag in interests:
+                score = score + 1
+        identity = "urn:dev:library:event:" + str(item.get("slug") or source_id).replace("/", "-").replace(" ", "-")[:60]
+        record = {
+            "@context": "https://sodea.org/context/1",
+            "@id": identity,
+            "@type": "Activity",
+            "category": "activity-finder",
+            "slug": str(item.get("slug") or source_id)[:60].replace("/", "-").replace(" ", "-"),
+            "title": item.get("title"),
+            "town": item.get("town"),
+            "venue": item.get("venue"),
+            "starts": item.get("starts"),
+            "cost": item.get("cost"),
+            "tags": tags,
+            "summary": item.get("summary"),
+            "sourceId": source_id,
+            "source": obj.get("title"),
+            "foundBy": obj.get("@id"),
+            "score": score,
+            "matched": [t for t in tags if t in interests],
+            "status": "new",
+            "foundAt": datetime_now().isoformat(timespec="seconds")
+        }
+        save(record)
+        seen.append(source_id)
+        if identity not in found:
+            found.append(identity)
+        new = new + 1
+        if score > 0:
+            kept = kept + 1
+        else:
+            skipped = skipped + 1
+    obj["seen"] = seen
+    obj["discovered"] = found
+    obj["kept"] = kept
+    obj["skipped"] = skipped
+    obj["polls"] = int(obj.get("polls") or 0) + 1
+    obj["lastRun"] = datetime_now().isoformat(timespec="seconds")
+    obj["lastError"] = None
+    save(obj)
+    return {"new": new, "kept": kept, "skipped": skipped, "polls": obj["polls"]}
+
+hook finder.rescore: python
+def run(obj, params, save, load, delete):
+    # A deliberate operation, not something the schedule does: rescoring changes what the past is
+    # said to have meant, so it happens when someone asks for it.
+    profile = load("urn:dev:library:profile:reader")
+    interests = []
+    if isinstance(profile, dict):
+        interests = [str(t).lower() for t in (profile.get("interests") or [])]
+    changed = 0
+    for identity in (obj.get("discovered") or []):
+        record = load(identity)
+        if not isinstance(record, dict):
+            continue
+        tags = [str(t).lower() for t in (record.get("tags") or [])]
+        score = 0
+        for tag in tags:
+            if tag in interests:
+                score = score + 1
+        if score != int(record.get("score") or 0):
+            record["score"] = score
+            record["matched"] = [t for t in tags if t in interests]
+            save(record)
+            changed = changed + 1
+    obj["rescoredAt"] = datetime_now().isoformat(timespec="seconds")
+    save(obj)
+    return {"rescored": changed, "interests": interests}

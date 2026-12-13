@@ -1,0 +1,38 @@
+{
+  "name": "intelligent-environment",
+  "version": "0.1.0",
+  "summary": "An ecosystem: an activity the finder created becomes a question the researcher answers, through a hub that holds only identities.",
+  "demonstrates": [
+    "shared entities",
+    "cross-application chains",
+    "references",
+    "agents"
+  ],
+  "types": [
+    "Hub",
+    "Activity",
+    "Question",
+    "Finding"
+  ],
+  "entities": [
+    "urn:dev:library:hub:intelligent"
+  ],
+  "proteus": {
+    "setup": "proteus/setup.proteus",
+    "reset": "proteus/reset.sh",
+    "remove": "proteus/remove.sh"
+  },
+  "app": {
+    "entry": "app/index.html",
+    "mount": "chain",
+    "query": ""
+  },
+  "requires": {
+    "server": "morpheus",
+    "proteus": "v1.0.0",
+    "external": [
+      "examples/activity-finder",
+      "examples/research-workspace"
+    ]
+  }
+}

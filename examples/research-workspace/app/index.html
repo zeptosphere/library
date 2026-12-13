@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f4f1ea" />
+<title>Research workspace — questions, findings, hypotheses</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Research workspace</h1>
+    <span class="label" id="state"></span>
+  </div>
+  <div class="actions"><button id="reload" type="button">reload</button></div>
+</header>
+
+<main>
+  <p class="thesis">
+    Questions, findings and hypotheses are entities. The agent is an entity too, and what it produces is
+    another entity with an identity and citations — so the next reader, human or not, can find it.
+    This agent is a rule, not a model: it matches tags against the shelf. Replace the rule with a call to
+    a model and nothing else about the workspace changes.
+  </p>
+
+  <form class="ask" id="new-question">
+    <input id="qtitle" placeholder="A question worth answering…" autocomplete="off" />
+    <input id="qtags" placeholder="tags, comma separated" autocomplete="off" class="narrow" />
+    <button type="submit">add question</button>
+  </form>
+
+  <div class="columns">
+    <section class="col">
+      <div class="col-head"><h2>Questions</h2><span class="label" id="qcount"></span></div>
+      <div id="questions"></div>
+    </section>
+    <section class="col">
+      <div class="col-head"><h2>Findings</h2><span class="label" id="fcount"></span></div>
+      <div id="findings"></div>
+    </section>
+    <section class="col">
+      <div class="col-head"><h2>Hypotheses</h2><span class="label" id="hcount"></span></div>
+      <div id="hypotheses"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span class="label">Morpheus</span>
+  <span class="hint" id="agent"></span>
+  <span class="spacer"></span>
+  <span class="label" id="last"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

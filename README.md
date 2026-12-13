@@ -10,9 +10,11 @@ The tool that deploys these packages was called the Mixer and its scripts were `
 **Proteus**, its scripts are `.proteus`, and a package keeps them in `proteus/`. Every package here has
 been converted; `provision.sh`, `reset.sh` and `remove.sh` are unchanged in what they do.
 
-**v0.2** contains six applications and two ecosystems. v0.1 was about information that endures; v0.2 was
-about entities that *act* — a feed that polls, a market that moves, a sensor that measures, judges and
-keeps its history without anyone watching.
+**v0.3** contains eight applications, three ecosystems and one package with no application at all.
+v0.1 was about information that endures; v0.2 was about entities that *act* — a feed that polls, a
+market that moves, a sensor that measures, judges and keeps its history without anyone watching. v0.3 is
+about entities that *decide and create*: a finder that mints an entity for everything it discovers, an
+agent that writes findings rather than answers, and an ecosystem that joins the two.
 
 ## What is here
 
@@ -24,9 +26,13 @@ examples/     complete applications
   news-monitor/        feeds that poll, filter, de-duplicate and accumulate
   portfolio-monitor/   instruments that move, a portfolio that values itself, a monitor with a condition
   sensor-monitor/      sensors that measure and judge on a schedule — two applications that compute nothing
+  activity-finder/     a finder that creates an entity for each discovery and scores it at the moment it is found
+  research-workspace/  questions, findings, hypotheses, and an agent that is an entity and leaves its work behind
+  anatomy/             no application: the six objects the Morpheus chapters use, with a check that asks about them
 ecosystems/   several applications over one collection of entities
   personal-workspace/     notes, mind map, projects in one space
   monitoring-environment/ a board over the three monitors
+  intelligent-environment/ an activity becomes a question, and the question acquires findings
 patterns/     one capability each, exercised by a test
   counter  calculator  clock  observer  aggregator
   validator  watchdog  connector  factory  delegate

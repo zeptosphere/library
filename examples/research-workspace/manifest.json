@@ -1,0 +1,39 @@
+{
+  "name": "research-workspace",
+  "version": "0.1.0",
+  "summary": "Questions, references, findings and hypotheses as entities, and an agent that is an entity and leaves findings behind.",
+  "demonstrates": [
+    "persistent intelligence",
+    "agent independence",
+    "emergent structure",
+    "citations",
+    "grading by the object"
+  ],
+  "types": [
+    "Workspace",
+    "Agent",
+    "Reference",
+    "Question",
+    "Finding",
+    "Hypothesis"
+  ],
+  "entities": [
+    "urn:dev:library:research:workspace",
+    "urn:dev:library:agent:reader"
+  ],
+  "proteus": {
+    "setup": "proteus/setup.proteus",
+    "reset": "proteus/reset.sh",
+    "remove": "proteus/remove.sh"
+  },
+  "app": {
+    "entry": "app/index.html",
+    "mount": "research",
+    "query": ""
+  },
+  "requires": {
+    "server": "morpheus",
+    "proteus": "v1.0.0",
+    "external": []
+  }
+}

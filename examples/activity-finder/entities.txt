@@ -1,0 +1,2 @@
+urn:dev:library:finder:activities
+urn:dev:library:profile:reader

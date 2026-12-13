@@ -1,0 +1,30 @@
+{
+  "title": "What is on in the valley this month",
+  "source": "a recorded catalogue, served by the same server as the application",
+  "items": [
+    { "id": "cat-001", "slug": "night-walk-lune", "title": "Night walk to the Croix de Lune", "town": "Lamoura", "venue": "meeting at the mairie", "starts": "2027-01-09T18:30:00+01:00", "cost": "free",
+      "tags": ["walking", "astronomy", "night"], "summary": "Two hours up and back, with someone who knows the names of the bright ones." },
+    { "id": "cat-002", "slug": "brass-band-st-claude", "title": "Brass band at the market", "town": "Saint-Claude", "venue": "place du marché", "starts": "2027-01-11T10:00:00+01:00", "cost": "free",
+      "tags": ["music", "markets"], "summary": "Ten players, one hour, in front of the cheese." },
+    { "id": "cat-003", "slug": "farmers-market-lamoura", "title": "Saturday market", "town": "Lamoura", "venue": "car park by the school", "starts": "2027-01-10T08:00:00+01:00", "cost": "free",
+      "tags": ["markets", "food"], "summary": "Six stalls, honey, and the mushroom man when there are mushrooms." },
+    { "id": "cat-004", "slug": "observatory-open-evening", "title": "Open evening at the observatory", "town": "Saint-Claude", "venue": "observatoire", "starts": "2027-01-17T20:00:00+01:00", "cost": "5 EUR",
+      "tags": ["astronomy", "science"], "summary": "Three telescopes, and a talk that is better when the sky is clear." },
+    { "id": "cat-005", "slug": "snowshoe-chalet", "title": "Snowshoe to the chalet", "town": "Lamoura", "venue": "nordic ski centre", "starts": "2027-01-18T09:00:00+01:00", "cost": "12 EUR",
+      "tags": ["walking", "snow"], "summary": "Guided, six kilometres, fondue at the top." },
+    { "id": "cat-006", "slug": "jazz-cellar", "title": "Jazz in the cellar", "town": "Morez", "venue": "cave du vieux Morez", "starts": "2027-01-23T20:30:00+01:00", "cost": "10 EUR",
+      "tags": ["music", "jazz"], "summary": "A quartet in a room built for two dozen people." },
+    { "id": "cat-007", "slug": "comedy-night", "title": "Comedy night, in French", "town": "Saint-Claude", "venue": "théâtre", "starts": "2027-01-24T20:00:00+01:00", "cost": "15 EUR",
+      "tags": ["comedy", "theatre"], "summary": "Four acts. The first one is usually the worst." },
+    { "id": "cat-008", "slug": "star-count", "title": "Counting the stars over the Jura", "town": "Lamoura", "venue": "the plateau", "starts": "2027-01-25T21:00:00+01:00", "cost": "free",
+      "tags": ["astronomy", "walking"], "summary": "Part of the dark-sky measurement; bring a torch with red glass." },
+    { "id": "cat-009", "slug": "wood-market", "title": "Wood and tools market", "town": "Morez", "venue": "esplanade", "starts": "2027-01-31T09:00:00+01:00", "cost": "free",
+      "tags": ["markets", "craft"], "summary": "Old planes, old saws, and people who know how to sharpen them." },
+    { "id": "cat-010", "slug": "organ-concert", "title": "Organ recital", "town": "Saint-Claude", "venue": "cathédrale", "starts": "2027-02-01T17:00:00+01:00", "cost": "free",
+      "tags": ["music", "organ"], "summary": "Forty minutes, and the building does half the work." },
+    { "id": "cat-011", "slug": "guided-glacier", "title": "The glacier walk", "town": "Lamoura", "venue": "col de la Faucille", "starts": "2027-02-07T08:30:00+01:00", "cost": "25 EUR",
+      "tags": ["walking", "science"], "summary": "What is left of it, with someone who measured what was left before." },
+    { "id": "cat-012", "slug": "cheese-evening", "title": "Cheese and something to drink", "town": "Lamoura", "venue": "salle des fêtes", "starts": "2027-02-08T19:00:00+01:00", "cost": "8 EUR",
+      "tags": ["food", "markets"], "summary": "The producers bring it. You bring the appetite." }
+  ]
+}

@@ -22,7 +22,7 @@ ensure note {
   "@context": "https://sodea.org/context/1",
   "@type": "Note",
   "category": "notes",
-  "slug": "welcome",
+  "slug": "anatomy-note",
   "title": { "$keep": "Welcome to the space" },
   "body": { "$keep": "Morpheus keeps this note, not the application that wrote it." },
   "tags": { "$keep": ["introduction"] }
@@ -34,7 +34,7 @@ ensure methods {
   "@context": "https://sodea.org/context/1",
   "@type": "Methods",
   "category": "methods",
-  "slug": "note-methods",
+  "slug": "anatomy-methods",
   "title": "Shared note methods",
   "_private": {
     "hooks": {
@@ -50,7 +50,7 @@ ensure taskOne {
   "@context": "https://sodea.org/context/1",
   "@type": "Task",
   "category": "tasks",
-  "slug": "one",
+  "slug": "anatomy-task-one",
   "title": { "$keep": "Draft the outline" },
   "done": { "$keep": true },
   "project": "urn:example:project:one"
@@ -60,7 +60,7 @@ ensure taskTwo {
   "@context": "https://sodea.org/context/1",
   "@type": "Task",
   "category": "tasks",
-  "slug": "two",
+  "slug": "anatomy-task-two",
   "title": { "$keep": "Review it with the team" },
   "done": { "$keep": false },
   "project": "urn:example:project:one"
@@ -71,7 +71,7 @@ ensure project {
   "@context": "https://sodea.org/context/1",
   "@type": "Project",
   "category": "projects",
-  "slug": "example-project",
+  "slug": "anatomy-project",
   "title": { "$keep": "Example project" },
   "status": { "$keep": "active" },
   "tasks": ["urn:example:task:one", "urn:example:task:two"],
@@ -88,7 +88,7 @@ ensure kiln {
   "@context": "https://sodea.org/context/1",
   "@type": "Sensor",
   "category": "sensors",
-  "slug": "kiln",
+  "slug": "anatomy-kiln",
   "title": { "$keep": "Kiln temperature" },
   "unit": "C",
   "threshold": 180,

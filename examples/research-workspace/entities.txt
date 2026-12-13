@@ -1,0 +1,9 @@
+urn:dev:library:research:workspace
+urn:dev:library:agent:reader
+urn:dev:library:reference:ref-irma
+urn:dev:library:reference:ref-persistence
+urn:dev:library:reference:ref-agents
+urn:dev:library:reference:ref-slow
+urn:dev:library:question:q-identity-outlives
+urn:dev:library:question:q-agents-leave-structure
+urn:dev:library:hypothesis:h-structure-beats-text

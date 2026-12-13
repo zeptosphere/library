@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f4f1ea" />
+<title>Activity finder — what was found, and why</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Activity finder</h1>
+    <span class="label" id="state"></span>
+  </div>
+  <div class="actions">
+    <button id="look" type="button">look now</button>
+    <button id="rescore" type="button">rescore</button>
+    <button id="reload" type="button">reload</button>
+  </div>
+</header>
+
+<main>
+  <p class="thesis">
+    The finder reads a catalogue on its own schedule and creates an entity for every item it has not seen
+    before. It scores each one against your interests <em>when it finds it</em>, so the score on a
+    discovery is what was true that day. Your interests belong to you, in an entity of your own; the
+    finder only reads them.
+  </p>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Your interests</h2>
+      <span class="label" id="interests-label"></span>
+    </div>
+    <div class="chips" id="interests"></div>
+    <form class="add" id="add-interest">
+      <input id="interest" placeholder="walking, music, astronomy…" autocomplete="off" />
+      <button type="submit">add</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Found</h2>
+      <div class="filters" id="filters">
+        <button data-filter="all" class="on" type="button">all</button>
+        <button data-filter="good" type="button">matches</button>
+        <button data-filter="none" type="button">no match</button>
+        <button data-filter="marked" type="button">marked</button>
+      </div>
+    </div>
+    <div id="found" class="found"></div>
+  </section>
+</main>
+
+<footer>
+  <span class="label">Morpheus</span>
+  <span class="hint" id="count"></span>
+  <span class="spacer"></span>
+  <span class="label" id="lastRun"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

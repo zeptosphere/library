@@ -1,0 +1,86 @@
+// The intelligent environment — one object that connects what the finder found to what the researcher
+// asked, because both are entities in the same space and neither application owns them.
+//
+//   bash ecosystems/intelligent-environment/proteus/provision.sh
+//
+// Nothing is copied between the two examples. The hub holds identities, reads the objects behind them,
+// and the chain it records is a list of references — which is all an ecosystem is.
+
+namespace urn:dev:library
+
+define hub = "urn:dev:library:hub:intelligent"
+
+ensure hub {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Hub",
+  "category": "intelligent-environment",
+  "slug": "hub",
+  "title": "From something found to something asked",
+  "chains": { "$keep": [] },
+  "promoted": { "$keep": 0 },
+  "viewedAt": { "$keep": null }
+}
+
+hook hub.promote: python
+def run(obj, params, save, load, delete):
+    activity_id = params.get("activity")
+    if not activity_id:
+        return {"error": "no activity given"}
+    activity = load(activity_id)
+    if activity is None:
+        return {"error": "no such activity: " + str(activity_id)}
+    for chain in (obj.get("chains") or []):
+        if chain.get("activity") == activity_id:
+            return {"promoted": False, "reason": "already on the board", "question": chain.get("question")}
+    slug = "q-" + str(activity.get("slug") or activity_id).split(":")[-1]
+    question_id = "urn:dev:library:question:" + slug
+    existing = load(question_id)
+    if existing is None:
+        tags = [str(t).lower() for t in (activity.get("tags") or [])]
+        question = {
+            "@context": "https://sodea.org/context/1",
+            "@id": question_id,
+            "@type": "Question",
+            "category": "research-workspace",
+            "slug": slug,
+            "title": "What is behind: " + str(activity.get("title")),
+            "asked": datetime_now().isoformat(timespec="seconds"),
+            "tags": tags,
+            "status": "open",
+            "findings": [],
+            "from": activity_id
+        }
+        save(question)
+    # Whether the question was new or already there, it belongs on the workspace's list. This used to
+    # sit inside the block above, so promoting a question that already existed left it unlisted.
+    workspace = load("urn:dev:library:research:workspace")
+    if workspace is not None:
+        current = workspace.get("questions") or []
+        if question_id not in current:
+            current.append(question_id)
+            workspace["questions"] = current
+            save(workspace)
+    obj["chains"] = (obj.get("chains") or []) + [{
+        "activity": activity_id,
+        "question": question_id,
+        "at": datetime_now().isoformat(timespec="seconds")
+    }]
+    obj["promoted"] = int(obj.get("promoted") or 0) + 1
+    save(obj)
+    return {"promoted": True, "question": question_id}
+
+hook hub.status: python
+def run(obj, params, save, load, delete):
+    answers = 0
+    findings = 0
+    for chain in (obj.get("chains") or []):
+        question = load(chain.get("question"))
+        if question is None:
+            continue
+        found = question.get("findings") or []
+        if found:
+            answers = answers + 1
+        findings = findings + len(found)
+    obj["viewedAt"] = datetime_now().isoformat(timespec="seconds")
+    save(obj)
+    return {"chains": len(obj.get("chains") or []), "answered": answers, "findings": findings}

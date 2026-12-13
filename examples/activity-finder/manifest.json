@@ -1,0 +1,36 @@
+{
+  "name": "activity-finder",
+  "version": "0.1.0",
+  "summary": "An entity that looks for things to do, creates an entity for each discovery, and scores it against the reader's interests at the moment it is found.",
+  "demonstrates": [
+    "autonomous creation",
+    "de-duplication",
+    "scheduling",
+    "external sources",
+    "preferences as entities"
+  ],
+  "types": [
+    "Finder",
+    "Reader",
+    "Activity"
+  ],
+  "entities": [
+    "urn:dev:library:finder:activities",
+    "urn:dev:library:profile:reader"
+  ],
+  "proteus": {
+    "setup": "proteus/setup.proteus",
+    "reset": "proteus/reset.sh",
+    "remove": "proteus/remove.sh"
+  },
+  "app": {
+    "entry": "app/index.html",
+    "mount": "finder",
+    "query": ""
+  },
+  "requires": {
+    "server": "morpheus",
+    "proteus": "v1.0.0",
+    "external": []
+  }
+}

@@ -28,10 +28,14 @@ order=(
   examples/mind-map
   examples/projects
   examples/news-monitor
+  examples/anatomy
   examples/portfolio-monitor
   examples/sensor-monitor
+  examples/activity-finder
+  examples/research-workspace
   ecosystems/personal-workspace
   ecosystems/monitoring-environment
+  ecosystems/intelligent-environment
 )
 
 fail=0

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f4f1ea" />
+<title>Intelligent environment — from found to asked</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>From found to asked</h1>
+    <span class="label" id="state"></span>
+  </div>
+  <div class="actions"><button id="reload" type="button">reload</button></div>
+</header>
+
+<main>
+  <p class="thesis">
+    An activity the finder created becomes a question the researcher can answer. Nothing is copied:
+    the hub holds identities and reads the objects behind them. That is what an ecosystem is here —
+    two applications, one space, and a chain of references between them.
+  </p>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Worth a question</h2>
+      <span class="label" id="candidate-count"></span>
+    </div>
+    <div id="candidates" class="candidates"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>The chain</h2>
+      <span class="label" id="chain-count"></span>
+    </div>
+    <div id="chains"></div>
+  </section>
+</main>
+
+<footer>
+  <span class="label">Morpheus</span>
+  <span class="hint" id="summary"></span>
+  <span class="spacer"></span>
+  <span class="label" id="viewed"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

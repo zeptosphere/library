@@ -20,7 +20,8 @@ run()  { if "$@" >/tmp/lib-step.log 2>&1; then cat /tmp/lib-step.log | sed 's/^/
 step "Provisioning"
 for pkg in examples/notes examples/mind-map examples/projects examples/news-monitor examples/anatomy \
            examples/portfolio-monitor examples/sensor-monitor \
-           ecosystems/personal-workspace ecosystems/monitoring-environment; do
+           examples/activity-finder examples/research-workspace \
+           ecosystems/personal-workspace ecosystems/monitoring-environment ecosystems/intelligent-environment; do
   printf '  %s\n' "$pkg"
   bash "$pkg/proteus/provision.sh" >/tmp/lib-prov.log 2>&1 || { printf '    failed\n'; tail -3 /tmp/lib-prov.log | sed 's/^/    /'; fail=$((fail+1)); }
 done
@@ -28,7 +29,8 @@ done
 step "Checks"
 for pkg in examples/notes examples/mind-map examples/projects examples/news-monitor examples/anatomy \
            examples/portfolio-monitor examples/sensor-monitor \
-           ecosystems/personal-workspace ecosystems/monitoring-environment; do
+           examples/activity-finder examples/research-workspace \
+           ecosystems/personal-workspace ecosystems/monitoring-environment ecosystems/intelligent-environment; do
   run bash "$pkg/tests/check.sh"
 done
 
