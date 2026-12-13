@@ -205,11 +205,11 @@ function draw() {
   ui.positions.textContent = `${ids.length} activities`;
 }
 
-// PUT replaces: never send the private view back as the object.
+// PUT replaces the object whole. The private part carries the project's own hooks and its
+// ownership record, so it goes back exactly as it was read: sending the object without it deletes
+// the `recompute` hook, and the next call to that hook answers "not found".
 function strip(obj) {
-  const out = {};
-  for (const [k, v] of Object.entries(obj)) if (k !== "_private") out[k] = v;
-  return out;
+  return JSON.parse(JSON.stringify(obj));
 }
 
 ui.ptitle.addEventListener("change", async () => {
