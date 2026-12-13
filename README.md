@@ -29,9 +29,30 @@ patterns/     one capability each, exercised by a test
 components/   reusable classes, methods and objects (empty in v0.1)
 ```
 
+## Run them
+
+Two scripts, against a Quickstart you already have:
+
+```bash
+# 1. point the server at the applications (patches config.json's mounts, touches nothing else)
+bash tools/mount.sh                 # or: bash tools/mount.sh /path/to/quickstart
+
+# 2. restart it, because mounts are read at start
+cd ~/quickstart && ./scripts/stop && ./scripts/start
+
+# 3. create the entities of every example and ecosystem, in dependency order
+cd - && bash tools/provision.sh
+
+# 4. check them
+bash tests/run.sh
+```
+
+Then open `/notes/`, `/mindmap/?type=Topic`, `/projects/`, `/sensor-dashboard/`, `/sensor-history/`,
+`/news/`, `/portfolio/`, `/board/`.
+
 ## Run one
 
-You need a running entity server and the mixer. The Quickstart provides both:
+If you would rather take them one at a time, the Quickstart provides what you need:
 `~/quickstart/vendor/provisioning/mixer/mixer.js`, server at `http://127.0.0.1:5070`.
 
 ```bash
