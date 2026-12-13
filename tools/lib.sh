@@ -12,6 +12,18 @@
 
 BASE="${BASE:-http://127.0.0.1:5070}"
 KEY="${KEY:-dev-key-123}"
+
+# The mixer lives with the server, not with the examples. Look for it in the obvious places before
+# complaining, so that an example's own provision.sh works without exporting anything.
+if [ -z "${MIXER:-}" ]; then
+  for candidate in \
+      "${QUICKSTART:-$HOME/quickstart}/vendor/provisioning/mixer/mixer.js" \
+      "$HOME/dev/quickstart/vendor/provisioning/mixer/mixer.js" \
+      "$ROOT/vendor/provisioning/mixer/mixer.js" \
+      "$HOME/Library/CloudStorage/Dropbox/quickstart/vendor/provisioning/mixer/mixer.js"; do
+    [ -f "$candidate" ] && MIXER="$candidate" && break
+  done
+fi
 MIXER="${MIXER:-vendor/provisioning/mixer/mixer.js}"
 
 lib_fail() { printf '\033[31m✗\033[0m %s\n' "$*" >&2; exit 1; }
