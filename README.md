@@ -31,6 +31,14 @@ components/   reusable classes, methods and objects (empty in v0.1)
 
 ## Run them
 
+**Do not clone this repository to `~/library`.** On macOS the filesystem is case-insensitive, so
+`~/library` *is* `~/Library` — the system folder — and `git clone` will refuse with *"destination path
+already exists and is not an empty directory"*. Use a path of your own:
+
+```bash
+mkdir -p ~/dev && cd ~/dev && git clone https://github.com/zeptosphere/library.git
+```
+
 Two scripts, against a Quickstart you already have:
 
 ```bash
