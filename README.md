@@ -1,31 +1,95 @@
-# library
+# The Library
 
-Reproducible digital environments: examples, ecosystems and components.
+Reproducible digital environments, not code samples.
 
-Not code samples. Each entry is a package that can be provisioned, run, and reset.
+Each entry is a package: the entities it declares, the mixer scripts that create them, an application
+that uses them, and a check that says what it claims. Install one into any entity space — the
+Quickstart's, or your own — and it works.
 
-## What belongs here
+**v0.1** contains three applications — Notes, Mind Map, Projects — one ecosystem that puts them in
+one space, and ten patterns that each demonstrate a single capability.
 
-- `examples/` — complete working applications with their objects, relationships and behaviour
-- `ecosystems/` — larger interconnected entity spaces serving several applications and participants
-- `components/` — reusable objects, classes, methods and structural contracts
-
-Each example follows the same shape:
+## What is here
 
 ```
-example-name/
-├── README.md
-├── manifest.json
-├── mixer/setup.*  reset.*  remove.*
-├── app/index.html  app.js  style.css
-├── tests/
-└── assets/preview.png
+examples/     complete applications
+  notes/          persistent notes, tags, history
+  mind-map/       entities as a graph, including ones another application created
+  projects/       activities, dependencies, deadlines, progress computed by the entity
+ecosystems/   several applications over one collection of entities
+  personal-workspace/
+patterns/     one capability each, exercised by a test
+  counter  calculator  clock  observer  aggregator
+  validator  watchdog  connector  factory  delegate
+components/   reusable classes, methods and objects (empty in v0.1)
 ```
 
-## State
+## Run one
 
-Private, and empty apart from this note. No licence has been chosen; nothing here is published until that decision is recorded.
+You need a running entity server and the mixer. The Quickstart provides both:
+`~/quickstart/vendor/provisioning/mixer/mixer.js`, server at `http://127.0.0.1:5070`.
 
-Two examples exist in `zs1/examples/apps/` (`notes`, `map`) and neither is packaged to this shape yet. Others are
-candidates once sanitised of personal information and credentials: news monitoring, activity discovery, mind maps,
-project management.
+```bash
+export BASE=http://127.0.0.1:5070
+export KEY=dev-key-123
+export MIXER=$HOME/quickstart/vendor/provisioning/mixer/mixer.js
+
+bash examples/notes/mixer/provision.sh      # create the entities
+bash examples/notes/tests/check.sh          # ask the space what it claims
+```
+
+The application is a static page: serve `examples/notes/app/` from the server (a `mounts` entry in
+the config) or from any static host, and point it at the space. With a Quickstart, add to
+`config/config.json`:
+
+```json
+"mounts": {
+  "notes":   "/path/to/library/examples/notes/app",
+  "mindmap": "/path/to/library/examples/mind-map/app",
+  "projects": "/path/to/library/examples/projects/app"
+}
+```
+
+and open `/notes/`, `/mindmap/?type=Topic`, `/projects/`.
+
+## What each one demonstrates
+
+| Example | Demonstrates |
+| --- | --- |
+| **Notes** | identity, persistence, history, application independence |
+| **Mind Map** | relationships, discovery, an alternative representation of entities authored elsewhere |
+| **Projects** | emergent structure, a class as an entity, aggregation, interdependent behaviour |
+| **Personal workspace** | three applications over one collection of entities, with no synchronisation between them |
+
+The rule that shapes all three is in [CONVENTIONS.md](CONVENTIONS.md): the domain logic lives in the
+entities, not in the application. A progress figure, a blocked activity, a note's history — all of
+them survive deleting the application.
+
+## Patterns
+
+Ten single-capability entities, each with a hook, a `.mix` file and a test:
+
+```bash
+bash tests/patterns.sh      # provisions all ten and checks what each returns
+```
+
+They exist for readers who want the smallest possible demonstration of one thing — a scheduled
+entity, a calculation across related entities, an entity reacting to an event — and for Guided
+Discovery and conformance work later.
+
+## Privacy and credentials
+
+Nothing here needs an account, an API key beyond the development key of a local server, or an
+external service. Where an example would normally reach the outside world — the connector pattern,
+a news feed later — it works against a local or recorded source, and only the source is simulated:
+the entities, methods, persistence and execution are real.
+
+## What v0.1 does not include
+
+- The five applications planned for v0.2 and v0.3: News Monitor, Portfolio Monitor, Sensor Monitor,
+  Activity Finder, Research Workspace.
+- The monitoring and intelligent ecosystems; only the personal workspace exists.
+- Multi-server examples, federation, ONE Record and multi-party governance.
+- A licence: until one is recorded, this repository is private and nothing here may be redistributed.
+
+The coverage that v0.1 does reach is stated in each example's README, and tested by its `check.sh`.
