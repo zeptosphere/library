@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f4f1ea" />
+<title>Operations board — one view of three ecosystems</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Operations board</h1>
+    <span class="label" id="state"></span>
+  </div>
+  <div class="actions"><button id="reload" type="button">reload</button></div>
+</header>
+
+<main>
+  <p class="thesis">
+    Three monitors, one board. Nothing on this page decides anything: the board reads what the sensors,
+    the feeds and the portfolio computed, and repeats it. Every judgement here was made by the entity
+    that owns it, on its own schedule.
+  </p>
+  <div class="columns" id="columns"></div>
+</main>
+
+<footer>
+  <span class="label">Morpheus</span>
+  <span class="hint" id="server"></span>
+  <span class="spacer"></span>
+  <span class="label" id="refreshed"></span>
+</footer>
+
+<script>
+const DEV_KEY = "dev-key-123";
+const BOARD = "urn:dev:ecosystem:board";
+const el = (id) => document.getElementById(id);
+const money = (v) => (typeof v === "number" ? v.toLocaleString("en-GB", { maximumFractionDigits: 0 }) : "—");
+const num = (v, d = 1) => (typeof v === "number" ? v.toFixed(d) : "—");
+const esc = (t) => String(t === undefined || t === null ? "" : t)
+  .replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function load() {
+  const res = await fetch("/objects/" + encodeURIComponent(BOARD), {
+    headers: DEV_KEY ? { "X-API-Key": DEV_KEY } : {}, credentials: "same-origin" });
+  const board = res.ok ? await res.json() : null;
+  if (!board) { el("state").textContent = "the board could not be read"; return; }
+  const s = board.summary || {};
+  el("refreshed").textContent = board.refreshed ? "refreshed " + board.refreshed : "not refreshed yet";
+  el("state").textContent = (s.breaches || 0) + " in breach";
+
+  const columns = [
+    { title: "Sensors", items: (s.sensors || []).map((x) => `
+        <div class="row ${x.breach ? "breach" : ""}">
+          <div class="top"><span class="name">${esc(x.title)}</span>
+            <span class="small">${x.breach ? "in breach" : "normal"}</span></div>
+          <div class="big">${num(x.value)} <span class="small">${esc(x.unit || "")}</span></div>
+          <div class="small">threshold ${num(x.threshold)} · recorded ${x.recorded || 0} · alerts ${x.alerts || 0}</div>
+          <a href="../sensor-dashboard/">open dashboard →</a>
+        </div>`).join("") },
+    { title: "Feeds", items: (s.feeds || []).map((x) => `
+        <div class="row">
+          <div class="top"><span class="name">${esc(x.title)}</span><span class="small">${x.polls || 0} polls</span></div>
+          <div class="big">${x.accepted || 0} <span class="small">kept</span></div>
+          <div class="small">${x.rejected || 0} filtered out · last ${esc(x.lastPoll || "—")}</div>
+          <a href="../news/">open the monitor →</a>
+        </div>`).join("") },
+    { title: "Portfolios", items: (s.portfolios || []).map((x) => `
+        <div class="row">
+          <div class="top"><span class="name">${esc(x.title)}</span><span class="small">${esc(x.currency || "")}</span></div>
+          <div class="big">${money(x.value)}</div>
+          <div class="small">P&amp;L ${money(x.pnl)} · drift ${num(x.driftPct, 2)}%</div>
+          <a href="../portfolio/">open the portfolio →</a>
+        </div>`).join("") + (s.monitors || []).map((m) => `
+        <div class="row ${m.status === "breach" ? "breach" : ""}">
+          <div class="top"><span class="name">${esc(m.title)}</span>
+            <span class="small">${esc(m.status || "")}</span></div>
+          <div class="small">observed ${num(m.observed, 2)} against a limit of ${num(m.limit, 1)} · alerts ${m.alerts || 0}</div>
+        </div>`).join("") },
+  ];
+  el("columns").innerHTML = columns.map((c) => `
+    <section class="column"><h2>${c.title}</h2>${c.items || '<div class="small">nothing installed</div>'}</section>`).join("");
+}
+
+el("reload").addEventListener("click", () => load().catch((e) => { el("state").textContent = e.message; }));
+el("server").textContent = location.host;
+load().catch((e) => { el("state").textContent = e.message; });
+setInterval(() => load().catch(() => {}), 4000);
+</script>
+</body>
+</html>

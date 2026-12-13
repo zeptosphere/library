@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f4f1ea" />
+<title>Sensor dashboard — what the entities report</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Sensor dashboard</h1>
+    <span class="label" id="state"></span>
+  </div>
+  <div class="actions">
+    <a class="link" href="../sensor-history/">history view →</a>
+    <button id="reload" type="button">reload</button>
+  </div>
+</header>
+
+<main>
+  <p class="thesis">
+    This page computes nothing. The sensors measure, compare with their own thresholds and keep their
+    history. Stop this page, wait, and open it again: the counts have grown, because the work was never
+    here.
+  </p>
+  <section id="cards" class="cards"></section>
+</main>
+
+<footer>
+  <span class="label">Morpheus</span>
+  <span class="hint" id="server"></span>
+  <span class="spacer"></span>
+  <span class="label" id="count"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

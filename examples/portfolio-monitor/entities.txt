@@ -1,0 +1,9 @@
+urn:dev:library:portfolio:main
+urn:dev:library:market
+urn:dev:library:instrument:equity-a
+urn:dev:library:instrument:equity-b
+urn:dev:library:instrument:bond
+urn:dev:library:holding:a
+urn:dev:library:holding:b
+urn:dev:library:holding:c
+urn:dev:library:monitor:drift

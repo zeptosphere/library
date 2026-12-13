@@ -1,0 +1,41 @@
+{
+  "name": "sensor-monitor",
+  "version": "0.2.0",
+  "summary": "Sensors that measure, judge against their own thresholds and keep their history \u2014 with two applications that compute nothing.",
+  "demonstrates": [
+    "events",
+    "time series",
+    "proximity",
+    "autonomous execution",
+    "exception handling"
+  ],
+  "types": [
+    "Sensor"
+  ],
+  "entities": [
+    "urn:dev:library:sensor:kiln",
+    "urn:dev:library:sensor:press"
+  ],
+  "mixer": {
+    "setup": "mixer/setup.mix",
+    "reset": "mixer/reset.sh",
+    "remove": "mixer/remove.sh"
+  },
+  "apps": [
+    {
+      "entry": "app/index.html",
+      "mount": "sensor-dashboard",
+      "query": ""
+    },
+    {
+      "entry": "app-history/index.html",
+      "mount": "sensor-history",
+      "query": ""
+    }
+  ],
+  "requires": {
+    "server": "morpheus",
+    "mixer": "v0.1.0",
+    "external": []
+  }
+}

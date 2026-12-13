@@ -1,0 +1,39 @@
+{
+  "name": "monitoring-environment",
+  "version": "0.2.0",
+  "summary": "One board over the three monitoring examples: sensors, feeds and a portfolio, each judging itself.",
+  "demonstrates": [
+    "shared entities",
+    "autonomous execution",
+    "aggregation"
+  ],
+  "requires_examples": [
+    "sensor-monitor",
+    "news-monitor",
+    "portfolio-monitor"
+  ],
+  "types": [
+    "Board"
+  ],
+  "entities": [
+    "urn:dev:ecosystem:board",
+    "urn:dev:ecosystem:board:sensors",
+    "urn:dev:ecosystem:board:feeds",
+    "urn:dev:ecosystem:board:portfolio"
+  ],
+  "mixer": {
+    "setup": "mixer/setup.mix",
+    "reset": "mixer/reset.sh",
+    "remove": "mixer/remove.sh"
+  },
+  "app": {
+    "entry": "app/index.html",
+    "mount": "board",
+    "query": ""
+  },
+  "requires": {
+    "server": "morpheus",
+    "mixer": "v0.1.0",
+    "external": []
+  }
+}

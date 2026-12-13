@@ -1,0 +1,4 @@
+urn:dev:ecosystem:board
+urn:dev:ecosystem:board:sensors
+urn:dev:ecosystem:board:feeds
+urn:dev:ecosystem:board:portfolio

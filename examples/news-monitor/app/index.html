@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f4f1ea" />
+<title>News monitor — what the feeds kept</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>News monitor</h1>
+    <span class="label" id="state"></span>
+  </div>
+  <div class="actions"><button id="reload" type="button">reload</button></div>
+</header>
+
+<main>
+  <p class="thesis">
+    The feeds poll themselves, keep what matches their word, skip what they have already seen, and
+    create an article entity for each new item. This page lists what they accumulated — close it and
+    the accumulation continues.
+  </p>
+  <section id="feeds" class="feeds"></section>
+  <section id="articles"></section>
+</main>
+
+<footer>
+  <span class="label">Morpheus</span>
+  <span class="hint" id="server"></span>
+  <span class="spacer"></span>
+  <span class="label" id="count"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

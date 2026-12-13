@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f4f1ea" />
+<title>Portfolio — valued by the entities</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Portfolio</h1>
+    <span class="label" id="state"></span>
+  </div>
+  <div class="actions"><button id="revalue" type="button">revalue</button></div>
+</header>
+
+<main>
+  <p class="thesis">
+    The instruments move their own prices on a schedule. The portfolio computes its value, profit and
+    drift, and a monitor entity watches the drift against a limit it carries itself. This page shows
+    the result and asks for a revaluation.
+  </p>
+
+  <div class="totals">
+    <div>
+      <div class="total" id="value">—</div>
+      <div class="kv">market value</div>
+    </div>
+    <div>
+      <div class="total" id="pnl">—</div>
+      <div class="kv">profit and loss</div>
+    </div>
+    <div>
+      <div class="kv">drift <b id="drift">—</b></div>
+      <div class="kv" style="margin-top:6px">computed <b id="computed">—</b></div>
+    </div>
+    <div>
+      <span class="pill" id="monitor">monitor</span>
+      <div class="kv" style="margin-top:6px">limit <b id="limit">—</b> · alerts <b id="alerts">—</b></div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>holding</th><th>quantity</th><th>price</th><th>value</th><th>cost</th><th>P&amp;L</th></tr></thead>
+    <tbody id="rows"></tbody>
+    <tfoot><tr><td colspan="3"></td><td class="num" id="foot-value"></td><td class="num" id="foot-cost"></td><td class="num" id="foot-pnl"></td></tr></tfoot>
+  </table>
+</main>
+
+<footer>
+  <span class="label">Morpheus</span>
+  <span class="hint" id="server"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

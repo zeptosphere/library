@@ -1,0 +1,126 @@
+{
+  "feed": {
+    "title": "Recorded sample feed",
+    "note": "A fixed file, served locally. Only the source is simulated."
+  },
+  "items": [
+    {
+      "guid": "crg-001",
+      "slug": "crg-001",
+      "title": "Air cargo volumes recover as capacity returns",
+      "summary": "Monthly figures show air cargo volumes rising for a third month, with belly capacity returning on long-haul routes.",
+      "link": "https://example.org/cargo/volumes",
+      "published": "2026-12-10T08:00:00Z",
+      "tags": [
+        "cargo",
+        "market"
+      ]
+    },
+    {
+      "guid": "crg-002",
+      "slug": "crg-002",
+      "title": "Forwarders press for a single data standard",
+      "summary": "Freight forwarders argue that air cargo's digitisation depends on one shared vocabulary for shipments.",
+      "link": "https://example.org/cargo/standards",
+      "published": "2026-12-10T09:30:00Z",
+      "tags": [
+        "cargo",
+        "standards"
+      ]
+    },
+    {
+      "guid": "agt-001",
+      "slug": "agt-001",
+      "title": "Agentic workflows move into back-office operations",
+      "summary": "Teams report using agents for reconciliation and document handling, with humans approving exceptions.",
+      "link": "https://example.org/agents/back-office",
+      "published": "2026-12-10T10:15:00Z",
+      "tags": [
+        "agent",
+        "software"
+      ]
+    },
+    {
+      "guid": "misc-001",
+      "slug": "misc-001",
+      "title": "A new terminal opens at a regional airport",
+      "summary": "The terminal will handle general aviation and small freighter traffic.",
+      "link": "https://example.org/airports/terminal",
+      "published": "2026-12-10T11:00:00Z",
+      "tags": [
+        "airport"
+      ]
+    },
+    {
+      "guid": "crg-003",
+      "slug": "crg-003",
+      "title": "Cold-chain shipments rise with vaccine demand",
+      "summary": "Pharmaceutical air cargo grows, and with it the demand for validated temperature records.",
+      "link": "https://example.org/cargo/cold-chain",
+      "published": "2026-12-11T07:20:00Z",
+      "tags": [
+        "cargo",
+        "pharma"
+      ]
+    },
+    {
+      "guid": "agt-002",
+      "slug": "agt-002",
+      "title": "What an agent leaves behind when the session ends",
+      "summary": "A discussion of persistent state for agents: what should survive a conversation, and who owns it.",
+      "link": "https://example.org/agents/persistence",
+      "published": "2026-12-11T08:05:00Z",
+      "tags": [
+        "agent",
+        "architecture"
+      ]
+    },
+    {
+      "guid": "misc-002",
+      "slug": "misc-002",
+      "title": "Fuel prices steady for a second week",
+      "summary": "Jet fuel prices held steady, easing pressure on cargo yields.",
+      "link": "https://example.org/market/fuel",
+      "published": "2026-12-11T09:00:00Z",
+      "tags": [
+        "market"
+      ]
+    },
+    {
+      "guid": "crg-004",
+      "slug": "crg-004",
+      "title": "Cargo handlers test shared milestone events",
+      "summary": "Ground handlers and airlines trial a common event vocabulary for shipments moving between them.",
+      "link": "https://example.org/cargo/events",
+      "published": "2026-12-11T12:40:00Z",
+      "tags": [
+        "cargo",
+        "standards"
+      ]
+    },
+    {
+      "guid": "agt-003",
+      "slug": "agt-003",
+      "title": "Agents that read, and agents that decide",
+      "summary": "Separating the agent that gathers information from the one that acts on it, and why the boundary matters.",
+      "link": "https://example.org/agents/decide",
+      "published": "2026-12-12T07:10:00Z",
+      "tags": [
+        "agent",
+        "governance"
+      ]
+    },
+    {
+      "guid": "crg-005",
+      "slug": "crg-005",
+      "title": "A single air waybill, many systems",
+      "summary": "Why the same document is re-keyed five times between shipper and consignee.",
+      "link": "https://example.org/cargo/waybill",
+      "published": "2026-12-12T09:25:00Z",
+      "tags": [
+        "cargo",
+        "documents"
+      ]
+    }
+  ]
+}

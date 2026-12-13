@@ -1,0 +1,202 @@
+// Portfolio Monitor — holdings, a market that moves on its own, and a monitor with a condition.
+//
+//   node ../../tools/mixer.js examples/portfolio-monitor/mixer/setup.mix http://127.0.0.1:5070 --key=dev-key-123
+//
+// Three kinds of entity, and the division between them is the point:
+//
+//   Instrument  carries a price and moves it, on its own schedule, without an application
+//   Holding     carries a quantity and a cost, and knows which instrument it is in
+//   Portfolio   computes its own value, its profit and its drift, and stores them on itself
+//   Monitor     carries a condition and raises an alarm when the portfolio crosses it
+//
+// The market data is simulated; the entities, the schedules and the arithmetic are not. The
+// application in this example renders and calls one hook.
+
+namespace urn:dev:library
+
+define market   = "urn:dev:library:market"
+define port     = "urn:dev:library:portfolio:main"
+define eqA      = "urn:dev:library:instrument:equity-a"
+define eqB      = "urn:dev:library:instrument:equity-b"
+define bond     = "urn:dev:library:instrument:bond"
+define holdA    = "urn:dev:library:holding:a"
+define holdB    = "urn:dev:library:holding:b"
+define holdC    = "urn:dev:library:holding:c"
+define monitor  = "urn:dev:library:monitor:drift"
+
+ensure eqA {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Instrument",
+  "slug": "instrument-equity-a",
+  "title": "Northwind Infrastructure",
+  "symbol": { "$keep": "NWI" },
+  "currency": { "$keep": "EUR" },
+  "price": { "$keep": 124.0 },
+  "prevClose": { "$keep": 124.0 },
+  "seed": { "$keep": 11 }
+}
+
+ensure eqB {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Instrument",
+  "slug": "instrument-equity-b",
+  "title": "Meridian Logistics",
+  "symbol": { "$keep": "MLG" },
+  "currency": { "$keep": "EUR" },
+  "price": { "$keep": 86.5 },
+  "prevClose": { "$keep": 86.5 },
+  "seed": { "$keep": 29 }
+}
+
+ensure bond {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Instrument",
+  "slug": "instrument-bond",
+  "title": "Euro government 2032",
+  "symbol": { "$keep": "EGB32" },
+  "currency": { "$keep": "EUR" },
+  "price": { "$keep": 101.2 },
+  "prevClose": { "$keep": 101.2 },
+  "seed": { "$keep": 43 }
+}
+
+ensure market {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Market",
+  "slug": "market-euronext",
+  "title": "Simulated market",
+  "instruments": { "$keep": ["urn:dev:library:instrument:equity-a", "urn:dev:library:instrument:equity-b", "urn:dev:library:instrument:bond"] },
+  "ticks": { "$keep": 0 },
+  "note": { "$keep": "Prices are simulated by a deterministic walk. Nothing else about this example is." },
+  "_private": { "schedule": { "hook": "onTick", "interval": "10s" } }
+}
+
+hook market.onTick: python
+def run(obj, params, save, load, delete):
+    moved = 0
+    for identity in (obj.get("instruments") or []):
+        instrument = load(identity)
+        if not instrument:
+            continue
+        seed = int(instrument.get("seed") or 7)
+        seed = (seed * 1103515245 + 12345) % 2147483648
+        reference = float(instrument.get("prevClose") or instrument.get("price") or 0)
+        step = ((seed % 81) - 40) / 1000.0
+        price = reference * (1.0 + step)
+        instrument["price"] = int(price * 100) / 100.0
+        instrument["seed"] = seed
+        save(instrument)
+        moved = moved + 1
+    obj["ticks"] = int(obj.get("ticks") or 0) + 1
+    obj["lastTick"] = datetime_now().isoformat(timespec="seconds")
+    save(obj)
+    return {"moved": moved, "ticks": obj["ticks"]}
+
+ensure holdA {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Holding",
+  "slug": "holding-nwi",
+  "title": "Northwind",
+  "instrument": { "$keep": "urn:dev:library:instrument:equity-a" },
+  "quantity": { "$keep": 240 },
+  "costBasis": { "$keep": 26800.0 }
+}
+
+ensure holdB {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Holding",
+  "slug": "holding-mlg",
+  "title": "Meridian",
+  "instrument": { "$keep": "urn:dev:library:instrument:equity-b" },
+  "quantity": { "$keep": 500 },
+  "costBasis": { "$keep": 40000.0 }
+}
+
+ensure holdC {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Holding",
+  "slug": "holding-egb",
+  "title": "Euro government 2032",
+  "instrument": { "$keep": "urn:dev:library:instrument:bond" },
+  "quantity": { "$keep": 300 },
+  "costBasis": { "$keep": 30000.0 }
+}
+
+ensure port {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Portfolio",
+  "slug": "portfolio-main",
+  "title": "Personal portfolio",
+  "currency": { "$keep": "EUR" },
+  "holdings": { "$keep": ["urn:dev:library:holding:a", "urn:dev:library:holding:b", "urn:dev:library:holding:c"] },
+  "value": { "$keep": 0.0 },
+  "cost": { "$keep": 0.0 },
+  "pnl": { "$keep": 0.0 },
+  "driftPct": { "$keep": 0.0 },
+  "status": { "$keep": "ok" },
+  "computedAt": { "$keep": null }
+}
+
+hook port.revalue: python
+def run(obj, params, save, load, delete):
+    value = 0.0
+    cost = 0.0
+    rows = []
+    for identity in (obj.get("holdings") or []):
+        holding = load(identity)
+        if not holding:
+            continue
+        instrument = load(holding.get("instrument") or "")
+        quantity = float(holding.get("quantity") or 0)
+        basis = float(holding.get("costBasis") or 0)
+        price = float((instrument or {}).get("price") or 0)
+        position = quantity * price
+        holding["price"] = price
+        holding["value"] = position
+        holding["pnl"] = position - basis
+        holding["pnlPct"] = ((position - basis) / basis * 100.0) if basis else 0.0
+        save(holding)
+        value = value + position
+        cost = cost + basis
+        rows.append({"holding": holding.get("title"), "value": position, "pnl": position - basis})
+    obj["value"] = value
+    obj["cost"] = cost
+    obj["pnl"] = value - cost
+    obj["driftPct"] = ((value - cost) / cost * 100.0) if cost else 0.0
+    obj["status"] = "ok"
+    obj["computedAt"] = datetime_now().isoformat(timespec="seconds")
+    save(obj)
+    return {"value": value, "cost": cost, "pnl": obj["pnl"], "driftPct": obj["driftPct"], "rows": rows}
+
+ensure monitor {
+  "@context": "https://sodea.org/context/1",
+  "@type": "Monitor",
+  "slug": "monitor-drift",
+  "title": "Portfolio drift",
+  "subject": { "$keep": "urn:dev:library:portfolio:main" },
+  "condition": { "$keep": "driftPct" },
+  "limit": { "$keep": 4.0 },
+  "status": { "$keep": "ok" },
+  "alerts": { "$keep": 0 },
+  "lastCheck": { "$keep": null },
+  "_private": { "schedule": { "hook": "onTick", "interval": "15s" } }
+}
+
+hook monitor.onTick: python
+def run(obj, params, save, load, delete):
+    subject = load(obj.get("subject") or "")
+    if not subject:
+        obj["status"] = "unreadable"
+        save(obj)
+        return {"status": "unreadable"}
+    value = float(subject.get(obj.get("condition") or "driftPct") or 0)
+    limit = float(obj.get("limit") or 0)
+    magnitude = value if value >= 0 else -value
+    exceeded = magnitude >= limit
+    obj["observed"] = value
+    obj["status"] = "breach" if exceeded else "ok"
+    obj["lastCheck"] = datetime_now().isoformat(timespec="seconds")
+    if exceeded:
+        obj["alerts"] = int(obj.get("alerts") or 0) + 1
+    save(obj)
+    return {"observed": value, "status": obj["status"], "alerts": obj["alerts"]}

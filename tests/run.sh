@@ -18,13 +18,17 @@ step() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 run()  { if "$@" >/tmp/lib-step.log 2>&1; then cat /tmp/lib-step.log | sed 's/^/  /'; else cat /tmp/lib-step.log | sed 's/^/  /'; printf '  \033[31mstep failed\033[0m\n'; fail=$((fail+1)); fi; }
 
 step "Provisioning"
-for pkg in examples/notes examples/mind-map examples/projects ecosystems/personal-workspace; do
+for pkg in examples/notes examples/mind-map examples/projects examples/news-monitor \
+           examples/portfolio-monitor examples/sensor-monitor \
+           ecosystems/personal-workspace ecosystems/monitoring-environment; do
   printf '  %s\n' "$pkg"
   bash "$pkg/mixer/provision.sh" >/tmp/lib-prov.log 2>&1 || { printf '    failed\n'; tail -3 /tmp/lib-prov.log | sed 's/^/    /'; fail=$((fail+1)); }
 done
 
 step "Checks"
-for pkg in examples/notes examples/mind-map examples/projects ecosystems/personal-workspace; do
+for pkg in examples/notes examples/mind-map examples/projects examples/news-monitor \
+           examples/portfolio-monitor examples/sensor-monitor \
+           ecosystems/personal-workspace ecosystems/monitoring-environment; do
   run bash "$pkg/tests/check.sh"
 done
 
@@ -54,5 +58,5 @@ else
   printf '  \033[31m✗\033[0m the topic represents %s\n' "$represented"; fail=$((fail+1))
 fi
 
-printf '\n\033[1m%s\033[0m\n' "$([ "$fail" -eq 0 ] && echo "Library v0.1: everything passed" || echo "$fail step(s) failed")"
+printf '\n\033[1m%s\033[0m\n' "$([ "$fail" -eq 0 ] && echo "Library: everything passed" || echo "$fail step(s) failed")"
 [ "$fail" -eq 0 ] || exit 1

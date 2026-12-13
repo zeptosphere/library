@@ -1,0 +1,38 @@
+{
+  "name": "news-monitor",
+  "version": "0.2.0",
+  "summary": "Feed entities that poll, filter, de-duplicate and accumulate articles on their own schedule.",
+  "demonstrates": [
+    "autonomous activity",
+    "scheduling",
+    "external information sources",
+    "persistence"
+  ],
+  "types": [
+    "Feed",
+    "Article"
+  ],
+  "entities": [
+    "urn:dev:library:feed:cargo",
+    "urn:dev:library:feed:automation"
+  ],
+  "mixer": {
+    "setup": "mixer/setup.mix",
+    "reset": "mixer/reset.sh",
+    "remove": "mixer/remove.sh"
+  },
+  "app": {
+    "entry": "app/index.html",
+    "mount": "news",
+    "query": "",
+    "fixtures": {
+      "mount": "feed",
+      "path": "assets/sample-feed.json"
+    }
+  },
+  "requires": {
+    "server": "morpheus",
+    "mixer": "v0.1.0",
+    "external": []
+  }
+}

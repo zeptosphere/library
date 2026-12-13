@@ -6,18 +6,23 @@ Each entry is a package: the entities it declares, the mixer scripts that create
 that uses them, and a check that says what it claims. Install one into any entity space — the
 Quickstart's, or your own — and it works.
 
-**v0.1** contains three applications — Notes, Mind Map, Projects — one ecosystem that puts them in
-one space, and ten patterns that each demonstrate a single capability.
+**v0.2** contains six applications and two ecosystems. v0.1 was about information that endures; v0.2 is
+about entities that *act* — a feed that polls, a market that moves, a sensor that measures, judges and
+keeps its history without anyone watching.
 
 ## What is here
 
 ```
 examples/     complete applications
-  notes/          persistent notes, tags, history
-  mind-map/       entities as a graph, including ones another application created
-  projects/       activities, dependencies, deadlines, progress computed by the entity
+  notes/               persistent notes, tags, history
+  mind-map/            entities as a graph, including ones another application created
+  projects/            activities, dependencies, deadlines, progress computed by the entity
+  news-monitor/        feeds that poll, filter, de-duplicate and accumulate
+  portfolio-monitor/   instruments that move, a portfolio that values itself, a monitor with a condition
+  sensor-monitor/      sensors that measure and judge on a schedule — two applications that compute nothing
 ecosystems/   several applications over one collection of entities
-  personal-workspace/
+  personal-workspace/     notes, mind map, projects in one space
+  monitoring-environment/ a board over the three monitors
 patterns/     one capability each, exercised by a test
   counter  calculator  clock  observer  aggregator
   validator  watchdog  connector  factory  delegate
@@ -59,7 +64,11 @@ and open `/notes/`, `/mindmap/?type=Topic`, `/projects/`.
 | **Notes** | identity, persistence, history, application independence |
 | **Mind Map** | relationships, discovery, an alternative representation of entities authored elsewhere |
 | **Projects** | emergent structure, a class as an entity, aggregation, interdependent behaviour |
+| **News Monitor** | autonomous activity, scheduling, an external source, accumulation |
+| **Portfolio Monitor** | calculated state, scheduled prices, a condition carried by an entity |
+| **Sensor Monitor** | measurement, judgement at the moment of measurement, time series — two views |
 | **Personal workspace** | three applications over one collection of entities, with no synchronisation between them |
+| **Monitoring environment** | one board over three monitors, none of which it decides |
 
 The rule that shapes all three is in [CONVENTIONS.md](CONVENTIONS.md): the domain logic lives in the
 entities, not in the application. A progress figure, a blocked activity, a note's history — all of
@@ -84,11 +93,10 @@ external service. Where an example would normally reach the outside world — th
 a news feed later — it works against a local or recorded source, and only the source is simulated:
 the entities, methods, persistence and execution are real.
 
-## What v0.1 does not include
+## What is not here yet
 
-- The five applications planned for v0.2 and v0.3: News Monitor, Portfolio Monitor, Sensor Monitor,
-  Activity Finder, Research Workspace.
-- The monitoring and intelligent ecosystems; only the personal workspace exists.
+- **v0.3**: Activity Finder and Research Workspace, and the intelligent ecosystem.
+- **Then**: multi-server examples, federation, ONE Record and multi-party governance.
 - Multi-server examples, federation, ONE Record and multi-party governance.
 - A licence: until one is recorded, this repository is private and nothing here may be redistributed.
 

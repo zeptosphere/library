@@ -1,0 +1,2 @@
+urn:dev:library:feed:cargo
+urn:dev:library:feed:automation

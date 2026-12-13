@@ -68,7 +68,8 @@ reproducible.
 
 Hooks run in a sandbox: no imports, and a small set of builtins (`len`, `str`, `int`, `float`, `sum`,
 `min`, `max`, `sorted`, `range`, `dict`, `list`, `bool`, `enumerate`, `isinstance`). There is no
-`round`. For a timestamp, pass one in from the caller — the sandbox has no clock. External reads
+`round` and no `abs` — a magnitude is `value if value >= 0 else -value`. `json`, `datetime_now`,
+`http_get`, `publish` and `logger` are injected. For a timestamp, pass one in from the caller — the sandbox has no clock. External reads
 happen through the injected `http_get(url)`, which returns the body as text.
 
 Three consequences worth knowing before you write one:

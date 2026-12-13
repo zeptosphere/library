@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f4f1ea" />
+<title>Sensor history — what the entities recorded</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Sensor history</h1>
+    <span class="label" id="state"></span>
+  </div>
+  <div class="actions">
+    <a class="link" href="../sensor-dashboard/">← dashboard</a>
+  </div>
+</header>
+
+<main>
+  <p class="thesis">
+    The same measurements, drawn rather than counted. This view also computes nothing: every point is a
+    measurement the sensor recorded, and every breach was decided when it was taken — not now, with the
+    threshold as it happens to be today.
+  </p>
+
+  <div class="toolbar">
+    <label class="label" for="pick">sensor</label>
+    <select id="pick"></select>
+    <span class="hint" id="summary"></span>
+  </div>
+
+  <div class="chart"><svg id="chart" viewBox="0 0 900 300" preserveAspectRatio="none" role="img"></svg></div>
+
+  <table>
+    <thead><tr><th>taken</th><th>value</th><th>state</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="summary" id="footer-summary"></p>
+</main>
+
+<footer>
+  <span class="label">Morpheus</span>
+  <span class="hint" id="server"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

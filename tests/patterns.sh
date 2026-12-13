@@ -77,8 +77,11 @@ after=$(curl -s "$BASE/objects/urn:dev:pattern:clock" | python3 -c "import json,
 
 printf '\n\033[1mDelegate\033[0m\n'
 if [ -x patterns/delegate/demo.sh ]; then
-  result=$(bash patterns/delegate/demo.sh | grep -c '→ 200')
-  [ "$result" -ge 3 ] && ok "the access rule held for every participant (demo.sh)" || no "delegate demo: $result of 3 reads succeeded"
+  demo=$(bash patterns/delegate/demo.sh)
+  printf '%s' "$demo" | grep -q 'as ana .* 200' && ok "the delegated reader could read it" || no "the delegated reader was refused"
+  printf '%s' "$demo" | grep -q 'as caius .* 403' && ok "a stranger was refused" || no "a stranger was not refused"
+  printf '%s' "$demo" | grep -q 'no actor .* 401' && ok "an anonymous read was refused" || no "an anonymous read was allowed"
+  printf '%s' "$demo" | grep -q 'as ana .* 403' && ok "the delegated reader could not write it" || no "the delegated reader could write"
 else
   no "patterns/delegate/demo.sh missing"
 fi

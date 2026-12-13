@@ -1,0 +1,2 @@
+urn:dev:library:sensor:kiln
+urn:dev:library:sensor:press

@@ -24,8 +24,20 @@ lib_check() {
 
 lib_provision() {   # lib_provision <example-dir>
   local dir="$1"
+  local script="$dir/mixer/setup.mix"
   lib_check
-  node "$MIXER" "$dir/mixer/setup.mix" "$BASE" --key="$KEY"
+  # A script that reaches a URL on this space needs to know where the space is. __BASE__ is replaced
+  # here rather than written into the .mix file, so the package works on any port.
+  if grep -q "__BASE__" "$script"; then
+    local tmp
+    tmp="$(mktemp -t setup).mix"
+    sed "s|__BASE__|$BASE|g" "$script" > "$tmp"
+    node "$MIXER" "$tmp" "$BASE" --key="$KEY" --script=setup
+    local status=$?
+    rm -f "$tmp"
+    return $status
+  fi
+  node "$MIXER" "$script" "$BASE" --key="$KEY"
 }
 
 lib_remove() {      # lib_remove <example-dir>

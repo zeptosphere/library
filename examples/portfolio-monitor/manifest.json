@@ -1,0 +1,45 @@
+{
+  "name": "portfolio-monitor",
+  "version": "0.2.0",
+  "summary": "Instruments that move their own prices, a portfolio that values itself, and a monitor with a condition it carries.",
+  "demonstrates": [
+    "calculated state",
+    "external data (simulated)",
+    "reusable methods",
+    "scheduling",
+    "stakeholder-specific conditions"
+  ],
+  "types": [
+    "Instrument",
+    "Market",
+    "Holding",
+    "Portfolio",
+    "Monitor"
+  ],
+  "entities": [
+    "urn:dev:library:portfolio:main",
+    "urn:dev:library:market",
+    "urn:dev:library:instrument:equity-a",
+    "urn:dev:library:instrument:equity-b",
+    "urn:dev:library:instrument:bond",
+    "urn:dev:library:holding:a",
+    "urn:dev:library:holding:b",
+    "urn:dev:library:holding:c",
+    "urn:dev:library:monitor:drift"
+  ],
+  "mixer": {
+    "setup": "mixer/setup.mix",
+    "reset": "mixer/reset.sh",
+    "remove": "mixer/remove.sh"
+  },
+  "app": {
+    "entry": "app/index.html",
+    "mount": "portfolio",
+    "query": ""
+  },
+  "requires": {
+    "server": "morpheus",
+    "mixer": "v0.1.0",
+    "external": []
+  }
+}
