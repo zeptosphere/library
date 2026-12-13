@@ -1,0 +1,42 @@
+{
+  "name": "anatomy",
+  "version": "0.1.0",
+  "summary": "The three objects the Morpheus chapters use: a note, a project with relationships and shared behaviour, and a monitor that runs on a schedule.",
+  "demonstrates": [
+    "object envelope",
+    "relationships",
+    "shared behaviour",
+    "scheduling",
+    "hooks"
+  ],
+  "types": [
+    "Note",
+    "Methods",
+    "Project",
+    "Task",
+    "Sensor"
+  ],
+  "entities": [
+    "urn:example:note:welcome",
+    "urn:example:methods:notes",
+    "urn:example:project:one",
+    "urn:example:task:one",
+    "urn:example:task:two",
+    "urn:example:sensor:kiln"
+  ],
+  "proteus": {
+    "setup": "proteus/setup.proteus",
+    "reset": "proteus/reset.sh",
+    "remove": "proteus/remove.sh"
+  },
+  "app": {
+    "entry": null,
+    "mount": null,
+    "query": ""
+  },
+  "requires": {
+    "server": "morpheus",
+    "proteus": "v1.0.0",
+    "external": []
+  }
+}

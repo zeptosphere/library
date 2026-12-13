@@ -1,0 +1,6 @@
+urn:example:note:welcome
+urn:example:methods:notes
+urn:example:project:one
+urn:example:task:one
+urn:example:task:two
+urn:example:sensor:kiln

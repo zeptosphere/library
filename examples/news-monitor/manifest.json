@@ -32,7 +32,7 @@
   },
   "requires": {
     "server": "morpheus",
-    "proteus": "v0.1.0",
+    "proteus": "v1.0.0",
     "external": []
   }
 }

@@ -1,11 +1,11 @@
 {
   "name": "notes",
   "version": "0.1.0",
-  "summary": "Persistent notes: identity, tags, history, and no database in the application.",
+  "summary": "Persistent notes: identity, tags, a server-assigned version, and no database in the application.",
   "demonstrates": [
     "persistence",
     "identity",
-    "history",
+    "version",
     "application independence"
   ],
   "types": [
@@ -28,7 +28,7 @@
   },
   "requires": {
     "server": "morpheus",
-    "proteus": "v0.1.0",
+    "proteus": "v1.0.0",
     "external": []
   }
 }
