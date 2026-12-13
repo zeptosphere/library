@@ -109,7 +109,16 @@ async function recompute(project, { quiet } = {}) {
     draw();
     say(result.blocked ? `${result.blocked} blocked` : "");
   } catch (err) {
-    say(err.message, true);
+    // A missing hook is not a broken application: it means the entity was provisioned by an older
+    // script, or by something else. Say what to do rather than showing the server's message alone.
+    if (/Hook 'recompute' not found/i.test(err.message)) {
+      say("this project has no recompute hook — run mixer/provision.sh for this example", true);
+      ui.progressNote.textContent =
+        "The entity exists but carries no recompute hook, so progress cannot be computed. " +
+        "Re-provision this example (cd examples/projects && bash mixer/provision.sh), or provision with --take-ownership if another script owns it.";
+    } else {
+      say(err.message, true);
+    }
   }
 }
 
