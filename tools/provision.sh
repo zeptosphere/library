@@ -16,8 +16,7 @@ export KEY="${KEY:-dev-key-123}"
 if [ -z "${PROTEUS:-}" ]; then
   for candidate in \
       "$HOME/quickstart/vendor/proteus/proteus.js" \
-      "$HOME/dev/quickstart/vendor/proteus/proteus.js" \
-      "$HOME/Library/CloudStorage/Dropbox/quickstart/vendor/proteus/proteus.js"; do
+      "$HOME/dev/quickstart/vendor/proteus/proteus.js"; do
     [ -f "$candidate" ] && PROTEUS="$candidate" && break
   done
 fi

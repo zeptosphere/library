@@ -19,8 +19,7 @@ if [ -z "${PROTEUS:-}" ]; then
   for candidate in \
       "${QUICKSTART:-$HOME/quickstart}/vendor/proteus/proteus.js" \
       "$HOME/dev/quickstart/vendor/proteus/proteus.js" \
-      ${ROOT:+"$ROOT/vendor/proteus/proteus.js"} \
-      "$HOME/Library/CloudStorage/Dropbox/quickstart/vendor/proteus/proteus.js"; do
+      ${ROOT:+"$ROOT/vendor/proteus/proteus.js"}; do
     [ -f "$candidate" ] && PROTEUS="$candidate" && break
   done
 fi
