@@ -1,142 +1,259 @@
-# The Library
+The Zeptosphere Library
 
-Reproducible digital environments, not code samples.
+Explore working examples of digital entities that persist, interact and act independently of the applications you use to view them.
 
-Each entry is a package: the entities it declares, the Proteus scripts that create them, an application
-that uses them, and a check that says what it claims. Install one into any entity space — the
-Quickstart's, or your own — and it works.
+Start with Research Workspace. Ask a question and a reading agent creates a finding with its own identity, author and citation. Close the page, reopen it and the finding is still there. Another application can retrieve it by its identifier.
 
-The tool that deploys these packages was called the Mixer and its scripts were `.mix` files. It is now
-**Proteus**, its scripts are `.proteus`, and a package keeps them in `proteus/`. Every package here has
-been converted; `provision.sh`, `reset.sh` and `remove.sh` are unchanged in what they do.
+Run one example · Install everything · Browse the Library · Troubleshooting
 
-**v0.3** contains eight applications, three ecosystems and one package with no application at all.
-v0.1 was about information that endures; v0.2 was about entities that *act* — a feed that polls, a
-market that moves, a sensor that measures, judges and keeps its history without anyone watching. v0.3 is
-about entities that *decide and create*: a finder that mints an entity for everything it discovers, an
-agent that writes findings rather than answers, and an ecosystem that joins the two.
+Before you start
 
-## What is here
+Use an installed Zeptosphere Quickstart on your Mac or Linux machine. The commands below assume its default local server at http://127.0.0.1:5070 and the development key. You need Git, Bash, curl, Python 3.10+ and Node.js 18+.
 
-```
-examples/     complete applications
-  notes/               persistent notes, tags, history
-  mind-map/            entities as a graph, including ones another application created
-  projects/            activities, dependencies, deadlines, progress computed by the entity
-  news-monitor/        feeds that poll, filter, de-duplicate and accumulate
-  portfolio-monitor/   instruments that move, a portfolio that values itself, a monitor with a condition
-  sensor-monitor/      sensors that measure and judge on a schedule — two applications that compute nothing
-  activity-finder/     a finder that creates an entity for each discovery and scores it at the moment it is found
-  research-workspace/  questions, findings, hypotheses, and an agent that is an entity and leaves its work behind
-  anatomy/             no application: the six objects the Morpheus chapters use, with a check that asks about them
-ecosystems/   several applications over one collection of entities
-  personal-workspace/     notes, mind map, projects in one space
-  monitoring-environment/ a board over the three monitors
-  intelligent-environment/ an activity becomes a question, and the question acquires findings
-patterns/     one capability each, exercised by a test
-  counter  calculator  clock  observer  aggregator
-  validator  watchdog  connector  factory  delegate
-components/   reusable classes, methods and objects (empty in v0.1)
-```
+The examples use the local development server. Keep the development key and example applications on a trusted local machine. The Research Workspace agent matches tags against local references and needs no AI account.
 
-## Run them
+Get the Library
 
-**Do not clone this repository to `~/library`.** On macOS the filesystem is case-insensitive, so
-`~/library` *is* `~/Library` — the system folder — and `git clone` will refuse with *"destination path
-already exists and is not an empty directory"*. Use a path of your own:
+If you already have the Library, skip the clone. Otherwise, run this once from any directory.
 
-```bash
-mkdir -p ~/dev && cd ~/dev && git clone https://github.com/zeptosphere/library.git
-```
+mkdir -p "$HOME/dev" &&
+git clone https://github.com/zeptosphere/library.git "$HOME/dev/library"
 
-Two scripts, against a Quickstart you already have:
+On a case-insensitive macOS volume, ~/library resolves to the existing ~/Library system directory. Using ~/dev/library avoids that collision.
 
-```bash
-# 1. point the server at the applications (patches config.json's mounts, touches nothing else)
-bash tools/mount.sh                 # or: bash tools/mount.sh /path/to/quickstart
+Set the paths
 
-# 2. restart it, because mounts are read at start
-cd ~/quickstart && ./scripts/stop && ./scripts/start
+Run this block in each new terminal session. It assumes that library and quickstart are neighbours under ~/dev. If yours are elsewhere, change the first two lines. For example, use QS="$HOME/quickstart" if Quickstart is directly in your home directory.
 
-# 3. create the entities of every example and ecosystem, in dependency order
-cd - && bash tools/provision.sh
+LIB="$HOME/dev/library"
+QS="$HOME/dev/quickstart"
+export PROTEUS="$QS/vendor/proteus/proteus.js"
+export BASE="http://127.0.0.1:5070"
+export KEY="dev-key-123"
+cd "$LIB" && ls tools/mount.sh "$QS/config/config.json" "$PROTEUS"
 
-# 4. check them
+Check that all three files are listed before continuing. Run all remaining commands from the Library root, where you can see examples/, ecosystems/ and tools/.
+
+Connect the applications to Quickstart
+
+Run this once for a new installation, or again after moving the Library or adding application routes. Restarting briefly interrupts the local server.
+
+bash tools/mount.sh "$QS" &&
+(cd "$QS" && ./scripts/stop && ./scripts/start) &&
+curl -fsS "$BASE/health/ready"
+
+The mount script adds or updates all available Library routes in Quickstart’s config/config.json, including /notes/ and /research/. Existing routes with the same names will point to the Library copies. Morpheus reads these paths at startup. The parentheses keep your terminal in the Library root.
+
+Mounting makes the pages available. Provisioning creates or updates the entities those pages use. Choose one of the following options.
+
+Run one example
+
+Research Workspace
+
+bash examples/research-workspace/proteus/provision.sh
+
+Open Research Workspace.
+
+Choose an open question and select ask the agent.
+
+Read the new finding and check which reference the agent cited.
+
+Select ask again. The agent recognises that the question already has an answer.
+
+Reload the page. The finding and its links persist.
+
+The supplied agent scores references by overlapping tags. It records one finding per question. The workspace also provides a hook that grades a hypothesis from the evidence attached to it.
+
+Notes
+
+For a simpler first example, create the three sample notes and check their contents.
+
+bash examples/notes/proteus/provision.sh &&
+bash examples/notes/tests/check.sh
+
+Expect 4 passed · 0 failed. Open Notes.
+
+For another example, substitute its directory name in bash examples/notes/proteus/provision.sh. You can provision additional packages without restarting the server if their routes are already mounted.
+
+Install everything
+
+After completing the setup above, run this single command from the Library root.
+
+bash tools/provision.sh
+
+It provisions the examples, then the ecosystems that depend on them, followed by the patterns. It can update existing example objects. Use a fresh Quickstart space if you want to keep your own changes to those objects.
+
+Browse the Library
+
+The links below use Quickstart’s default port. If you configured another port, substitute it in the URLs and in BASE.
+
+Examples
+
+Package
+
+Open locally
+
+What to explore
+
+Notes
+
+Notes
+
+Identity, tags and history across edits
+
+Mind Map
+
+Map
+
+Relationships between entities created by different applications
+
+Projects
+
+Projects
+
+How activities calculate progress and respond to dependencies
+
+News Monitor
+
+News
+
+A feed that polls, filters and removes duplicates
+
+Portfolio Monitor
+
+Portfolio
+
+Scheduled price changes, valuation and alerts
+
+Sensor Monitor
+
+Dashboard · History
+
+Two views of measurements and decisions made by the sensors
+
+Activity Finder
+
+Finder
+
+Each discovery becomes an entity with a score
+
+Research Workspace
+
+Research
+
+Questions, evidence, citations and findings written by an agent
+
+Anatomy
+
+No browser application
+
+Inspect the six objects used in the Morpheus chapters
+
+Ecosystems
+
+An ecosystem brings several packages together in one space. Use Install everything to provision their dependencies in order.
+
+Ecosystem
+
+Open locally
+
+What to explore
+
+Personal Workspace
+
+Notes · Map · Projects
+
+Three applications working with the same entities
+
+Monitoring Environment
+
+Board
+
+One board brings together the three monitors
+
+Intelligent Environment
+
+Chain
+
+Follow an activity as it becomes a question and acquires findings
+
+Patterns
+
+The patterns isolate ten capabilities in small examples. Explore the counter, calculator, clock, observer, aggregator, validator, watchdog, connector, factory and delegate.
+
+Troubleshooting
+
+Symptom
+
+What to do
+
+tools/mount.sh or examples/… cannot be found
+
+Run pwd and ls. If you see library and quickstart side by side, run cd library. If you are unsure, repeat Set the paths.
+
+Quickstart or its configuration is missing
+
+Check QS. If the directory exists but the configuration is missing, run (cd "$QS" && ./scripts/install) and repeat setup.
+
+no proteus.js
+
+Check ls "$QS/vendor/proteus/proteus.js" and set PROTEUS to that file.
+
+no server
+
+Start Quickstart with (cd "$QS" && ./scripts/start). Check the reported port against BASE.
+
+Provisioning succeeded but the browser shows 404
+
+Repeat Connect the applications. Look for the route name in the mount output and restart the same Quickstart instance. The entities are already there.
+
+The page opens but the example data is missing
+
+Provision that package and check that the browser and BASE use the same server.
+
+Tests and resets
+
+[!WARNING]
+Use a disposable space for the full suite. The tests change stored data. The Research Workspace check deletes findings linked to workspace questions, reopens those questions and clears evidence on a sample hypothesis. The full suite also resets the Notes example.
+
+To provision and test the ten patterns alone, run the following.
+
+bash tests/patterns.sh
+
+To provision and exercise the complete Library, including the patterns and cross-application checks, run the following.
+
 bash tests/run.sh
-```
 
-Then open `/notes/`, `/mindmap/?type=Topic`, `/projects/`, `/sensor-dashboard/`, `/sensor-history/`,
-`/news/`, `/portfolio/`, `/board/`.
+How packages work
 
-## Run one
+The domain logic lives in the entities. A project calculates progress and a sensor judges a measurement. The applications present those results and let people interact with them.
 
-If you would rather take them one at a time, the Quickstart provides what you need:
-`~/quickstart/vendor/provisioning/proteus/proteus.js`, server at `http://127.0.0.1:5070`.
+Each package declares its entities in entities.txt. Its proteus/ directory contains the deployment scripts. Earlier versions called Proteus Mixer and used the .mix extension. Current scripts use .proteus.
 
-```bash
-export BASE=http://127.0.0.1:5070
-export KEY=dev-key-123
-export PROTEUS=$HOME/quickstart/vendor/provisioning/proteus/proteus.js
+Script within a package
 
-bash examples/notes/proteus/provision.sh      # create the entities
-bash examples/notes/tests/check.sh          # ask the space what it claims
-```
+Effect
 
-The application is a static page: serve `examples/notes/app/` from the server (a `mounts` entry in
-the config) or from any static host, and point it at the space. With a Quickstart, add to
-`config/config.json`:
+proteus/provision.sh
 
-```json
-"mounts": {
-  "notes":   "/path/to/library/examples/notes/app",
-  "mindmap": "/path/to/library/examples/mind-map/app",
-  "projects": "/path/to/library/examples/projects/app"
-}
-```
+Create or update the package’s entities
 
-and open `/notes/`, `/mindmap/?type=Topic`, `/projects/`.
+proteus/reset.sh
 
-## What each one demonstrates
+Delete the declared entities and provision them again
 
-| Example | Demonstrates |
-| --- | --- |
-| **Notes** | identity, persistence, history, application independence |
-| **Mind Map** | relationships, discovery, an alternative representation of entities authored elsewhere |
-| **Projects** | emergent structure, a class as an entity, aggregation, interdependent behaviour |
-| **News Monitor** | autonomous activity, scheduling, an external source, accumulation |
-| **Portfolio Monitor** | calculated state, scheduled prices, a condition carried by an entity |
-| **Sensor Monitor** | measurement, judgement at the moment of measurement, time series — two views |
-| **Personal workspace** | three applications over one collection of entities, with no synchronisation between them |
-| **Monitoring environment** | one board over three monitors, none of which it decides |
+proteus/remove.sh
 
-The rule that shapes all three is in [CONVENTIONS.md](CONVENTIONS.md): the domain logic lives in the
-entities, not in the application. A progress figure, a blocked activity, a note's history — all of
-them survive deleting the application.
+Delete the declared entities
 
-## Patterns
+tests/check.sh
 
-Ten single-capability entities, each with a hook, a `.proteus` file and a test:
+Exercise the example’s claims. Check for data changes before running.
 
-```bash
-bash tests/patterns.sh      # provisions all ten and checks what each returns
-```
+See CONVENTIONS.md for identity, dependencies, behaviour and package structure.
 
-They exist for readers who want the smallest possible demonstration of one thing — a scheduled
-entity, a calculation across related entities, an entity reacting to an event — and for Guided
-Discovery and conformance work later.
+Project status
 
-## Privacy and credentials
+Version 0.3 includes eight application examples, Anatomy, three ecosystems and ten patterns. Multi-server interaction, federation, ONE Record and multi-party governance are future topics.
 
-Nothing here needs an account, an API key beyond the development key of a local server, or an
-external service. Where an example would normally reach the outside world — the connector pattern,
-a news feed later — it works against a local or recorded source, and only the source is simulated:
-the entities, methods, persistence and execution are real.
-
-## What is not here yet
-
-- **v0.3**: Activity Finder and Research Workspace, and the intelligent ecosystem.
-- **Then**: multi-server examples, federation, ONE Record and multi-party governance.
-- Multi-server examples, federation, ONE Record and multi-party governance.
-- A licence: until one is recorded, this repository is private and nothing here may be redistributed.
-
-The coverage that v0.1 does reach is stated in each example's README, and tested by its `check.sh`.
+This repository is private pending a licence decision. Please do not redistribute its contents.
