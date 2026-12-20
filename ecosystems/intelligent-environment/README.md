@@ -14,9 +14,9 @@ An ecosystem of three entities rather than an application: what the finder found
 It needs the two examples it joins:
 
 ```bash
-bash examples/activity-finder/proteus/provision.sh
-bash examples/research-workspace/proteus/provision.sh
-bash ecosystems/intelligent-environment/proteus/provision.sh
+bash examples/activity-finder/provision/provision.sh
+bash examples/research-workspace/provision/provision.sh
+bash ecosystems/intelligent-environment/provision/provision.sh
 bash ecosystems/intelligent-environment/tests/check.sh       # 8 checks
 ```
 

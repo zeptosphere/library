@@ -3,7 +3,7 @@
 #
 #   BASE=http://127.0.0.1:5070 KEY=dev-key-123 bash patterns/delegate/demo.sh
 #
-# Why this is a script and not a proteus script: an entity carrying an access rule cannot be
+# Why this is a script and not a provisioning definition: an entity carrying an access rule cannot be
 # written again by a provisioner that has only a key. That is the rule working, so the creation
 # is shown here explicitly, with an actor named.
 set -uo pipefail

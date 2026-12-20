@@ -1,0 +1,143 @@
+{
+  "entities": [
+    {
+      "name": "note",
+      "id": "urn:example:note:welcome",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Note",
+        "category": "notes",
+        "slug": "anatomy-note",
+        "title": {
+          "$keep": "Welcome to the space"
+        },
+        "body": {
+          "$keep": "Morpheus keeps this note, not the application that wrote it."
+        },
+        "tags": {
+          "$keep": [
+            "introduction"
+          ]
+        }
+      }
+    },
+    {
+      "name": "methods",
+      "id": "urn:example:methods:notes",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Methods",
+        "category": "methods",
+        "slug": "anatomy-methods",
+        "title": "Shared note methods",
+        "_private": {
+          "hooks": {
+            "to_text": {
+              "language": "python",
+              "code": "def run(obj, params, save, load, delete):\n    tags = \", \".join(obj.get(\"tags\") or [])\n    return obj.get(\"title\", \"\") + (\" [\" + tags + \"]\" if tags else \"\")\n"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "taskOne",
+      "id": "urn:example:task:one",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Task",
+        "category": "tasks",
+        "slug": "anatomy-task-one",
+        "title": {
+          "$keep": "Draft the outline"
+        },
+        "done": {
+          "$keep": true
+        },
+        "project": "urn:example:project:one"
+      }
+    },
+    {
+      "name": "taskTwo",
+      "id": "urn:example:task:two",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Task",
+        "category": "tasks",
+        "slug": "anatomy-task-two",
+        "title": {
+          "$keep": "Review it with the team"
+        },
+        "done": {
+          "$keep": false
+        },
+        "project": "urn:example:project:one"
+      }
+    },
+    {
+      "name": "project",
+      "id": "urn:example:project:one",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Project",
+        "category": "projects",
+        "slug": "anatomy-project",
+        "title": {
+          "$keep": "Example project"
+        },
+        "status": {
+          "$keep": "active"
+        },
+        "tasks": [
+          "urn:example:task:one",
+          "urn:example:task:two"
+        ],
+        "_private": {
+          "hooks": {
+            "to_text": {
+              "$ref": "urn:example:methods:notes#to_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "kiln",
+      "id": "urn:example:sensor:kiln",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Sensor",
+        "category": "sensors",
+        "slug": "anatomy-kiln",
+        "title": {
+          "$keep": "Kiln temperature"
+        },
+        "unit": "C",
+        "threshold": 180,
+        "reading": {
+          "$keep": 142
+        },
+        "readings": {
+          "$keep": []
+        },
+        "status": {
+          "$keep": "ok"
+        },
+        "_private": {
+          "hooks": {
+            "measure": {
+              "language": "python",
+              "code": "def run(obj, params, save, load, delete):\n    reading = int(obj.get(\"reading\", 140)) + 7\n    history = (obj.get(\"readings\") or [])[-9:] + [reading]\n    obj[\"reading\"] = reading\n    obj[\"readings\"] = history\n    obj[\"status\"] = \"breach\" if reading >= obj.get(\"threshold\", 180) else \"ok\"\n    save(obj)\n    return {\"reading\": reading, \"status\": obj[\"status\"]}\n"
+            },
+            "onTick": {
+              "$ref": "urn:example:sensor:kiln#measure"
+            }
+          },
+          "schedule": {
+            "interval": "5s"
+          }
+        }
+      }
+    }
+  ]
+}

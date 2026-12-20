@@ -17,7 +17,7 @@ data rather than something each reader's screen decides.
 ## Run it
 
 ```bash
-bash proteus/provision.sh
+bash provision/provision.sh
 bash tests/check.sh
 ```
 

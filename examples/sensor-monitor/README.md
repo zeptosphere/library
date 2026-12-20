@@ -29,7 +29,7 @@ while nothing watched it.
 ## Run it
 
 ```bash
-bash proteus/provision.sh
+bash provision/provision.sh
 bash tests/check.sh
 ```
 
@@ -40,7 +40,7 @@ Mount both applications and open `/sensor-dashboard/` and `/sensor-history/`.
 ```
 app/          the dashboard: value, threshold, counts, recent measurements
 app-history/  the analysis view: the series as a chart, and the last twelve measurements
-proteus/        two sensors, their thresholds and their schedules
+provision/        two sensors, their thresholds and their schedules
 ```
 
 The simulation is one line of arithmetic — a deterministic walk from a seed held on the entity. The

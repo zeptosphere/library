@@ -1,0 +1,28 @@
+{
+  "entities": [
+    {
+      "name": "hub",
+      "id": "urn:dev:library:hub:intelligent",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Hub",
+        "category": "intelligent-environment",
+        "slug": "hub",
+        "title": "From something found to something asked",
+        "chains": {
+          "$keep": []
+        },
+        "promoted": {
+          "$keep": 0
+        },
+        "viewedAt": {
+          "$keep": null
+        }
+      },
+      "hooks": {
+        "promote": "def run(obj, params, save, load, delete):\n    activity_id = params.get(\"activity\")\n    if not activity_id:\n        return {\"error\": \"no activity given\"}\n    activity = load(activity_id)\n    if activity is None:\n        return {\"error\": \"no such activity: \" + str(activity_id)}\n    for chain in (obj.get(\"chains\") or []):\n        if chain.get(\"activity\") == activity_id:\n            return {\"promoted\": False, \"reason\": \"already on the board\", \"question\": chain.get(\"question\")}\n    slug = \"q-\" + str(activity.get(\"slug\") or activity_id).split(\":\")[-1]\n    question_id = \"urn:dev:library:question:\" + slug\n    existing = load(question_id)\n    if existing is None:\n        tags = [str(t).lower() for t in (activity.get(\"tags\") or [])]\n        question = {\n            \"@context\": \"https://sodea.org/context/1\",\n            \"@id\": question_id,\n            \"@type\": \"Question\",\n            \"category\": \"research-workspace\",\n            \"slug\": slug,\n            \"title\": \"What is behind: \" + str(activity.get(\"title\")),\n            \"asked\": datetime_now().isoformat(timespec=\"seconds\"),\n            \"tags\": tags,\n            \"status\": \"open\",\n            \"findings\": [],\n            \"from\": activity_id\n        }\n        save(question)\n    # Whether the question was new or already there, it belongs on the workspace's list. This used to\n    # sit inside the block above, so promoting a question that already existed left it unlisted.\n    workspace = load(\"urn:dev:library:research:workspace\")\n    if workspace is not None:\n        current = workspace.get(\"questions\") or []\n        if question_id not in current:\n            current.append(question_id)\n            workspace[\"questions\"] = current\n            save(workspace)\n    obj[\"chains\"] = (obj.get(\"chains\") or []) + [{\n        \"activity\": activity_id,\n        \"question\": question_id,\n        \"at\": datetime_now().isoformat(timespec=\"seconds\")\n    }]\n    obj[\"promoted\"] = int(obj.get(\"promoted\") or 0) + 1\n    save(obj)\n    return {\"promoted\": True, \"question\": question_id}\n",
+        "status": "def run(obj, params, save, load, delete):\n    answers = 0\n    findings = 0\n    for chain in (obj.get(\"chains\") or []):\n        question = load(chain.get(\"question\"))\n        if question is None:\n            continue\n        found = question.get(\"findings\") or []\n        if found:\n            answers = answers + 1\n        findings = findings + len(found)\n    obj[\"viewedAt\"] = datetime_now().isoformat(timespec=\"seconds\")\n    save(obj)\n    return {\"chains\": len(obj.get(\"chains\") or []), \"answered\": answers, \"findings\": findings}\n"
+      }
+    }
+  ]
+}

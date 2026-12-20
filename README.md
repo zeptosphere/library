@@ -6,9 +6,11 @@ Start with **Research Workspace**. Ask a question and a reading agent creates a 
 
 [Run one example](#run-one-example) · [Install everything](#install-everything) · [Browse the Library](#browse-the-library) · [Troubleshooting](#troubleshooting)
 
+Provisioning is plain JSON applied by `tools/provision.py` with the Python standard library. A package keeps its definitions in `provision/`; the former Proteus tool is retired. `provision.sh`, `reset.sh` and `remove.sh` keep their roles.
+
 ## Before you start
 
-Use an installed [Zeptosphere Quickstart](https://github.com/zeptosphere/quickstart) on your Mac or Linux machine. The commands below assume its default local server at `http://127.0.0.1:5070` and the development key. You need Git, Bash, curl, Python 3.10+ and Node.js 18+.
+Use an installed [Zeptosphere Quickstart](https://github.com/zeptosphere/quickstart) on your Mac or Linux machine. The commands below assume its default local server at `http://127.0.0.1:5070` and the development key. You need Git, Bash, curl and Python 3.10+.
 
 The examples use the local development server. Keep the development key and example applications on a trusted local machine. The Research Workspace agent matches tags against local references and needs no AI account.
 
@@ -30,13 +32,12 @@ Run this block in each new terminal session. It assumes that `library` and `quic
 ```bash
 LIB="$HOME/dev/library"
 QS="$HOME/dev/quickstart"
-export PROTEUS="$QS/vendor/proteus/proteus.js"
 export BASE="http://127.0.0.1:5070"
 export KEY="dev-key-123"
-cd "$LIB" && ls tools/mount.sh "$QS/config/config.json" "$PROTEUS"
+cd "$LIB" && ls tools/mount.sh "$QS/config/config.json"
 ```
 
-Check that all three files are listed before continuing. **Run all remaining commands from the Library root**, where you can see `examples/`, `ecosystems/` and `tools/`.
+Check that both files are listed before continuing. **Run all remaining commands from the Library root**, where you can see `examples/`, `ecosystems/` and `tools/`.
 
 ### Connect the applications to Quickstart
 
@@ -57,7 +58,7 @@ The mount script adds or updates **all available Library routes** in Quickstart�
 ### Research Workspace
 
 ```bash
-bash examples/research-workspace/proteus/provision.sh
+bash examples/research-workspace/provision/provision.sh
 ```
 
 Open [Research Workspace](http://127.0.0.1:5070/research/).
@@ -74,13 +75,13 @@ The supplied agent scores references by overlapping tags. It records one finding
 For a simpler first example, create the three sample notes and check their contents.
 
 ```bash
-bash examples/notes/proteus/provision.sh &&
+bash examples/notes/provision/provision.sh &&
 bash examples/notes/tests/check.sh
 ```
 
 Expect `4 passed · 0 failed`. Open [Notes](http://127.0.0.1:5070/notes/).
 
-For another example, substitute its directory name in `bash examples/notes/proteus/provision.sh`. You can provision additional packages without restarting the server if their routes are already mounted.
+For another example, substitute its directory name in `bash examples/notes/provision/provision.sh`. You can provision additional packages without restarting the server if their routes are already mounted.
 
 ## Install everything
 
@@ -130,7 +131,7 @@ The [patterns](patterns/) isolate ten capabilities in small examples. Explore th
 | ---------------------------------------------------- | ------------------------------------------------------------ |
 | `tools/mount.sh` or `examples/…` cannot be found     | Run `pwd` and `ls`. If you see `library` and `quickstart` side by side, run `cd library`. If you are unsure, repeat [Set the paths](#set-the-paths). |
 | Quickstart or its configuration is missing           | Check `QS`. If the directory exists but the configuration is missing, run `(cd "$QS" && ./scripts/install)` and repeat setup. |
-| `no proteus.js`                                      | Check `ls "$QS/vendor/proteus/proteus.js"` and set `PROTEUS` to that file. |
+| `no server` / `python3 is needed`                    | Check that Quickstart is running and that `python3` is on `PATH`. |
 | `no server`                                          | Start Quickstart with `(cd "$QS" && ./scripts/start)`. Check the reported port against `BASE`. |
 | Provisioning succeeded but the browser shows **404** | Repeat [Connect the applications](#connect-the-applications-to-quickstart). Look for the route name in the mount output and restart the same Quickstart instance. The entities are already there. |
 | The page opens but the example data is missing       | Provision that package and check that the browser and `BASE` use the same server. |
@@ -156,13 +157,13 @@ bash tests/run.sh
 
 The domain logic lives in the entities. A project calculates progress and a sensor judges a measurement. The applications present those results and let people interact with them.
 
-Each package declares its entities in `entities.txt`. Its `proteus/` directory contains the deployment scripts. Earlier versions called Proteus *Mixer* and used the `.mix` extension. Current scripts use `.proteus`.
+Each package declares its entities in `entities.txt`. Its `provision/` directory contains `setup.json` and the deployment scripts; `tools/provision.py` applies the JSON with Python's standard library. The former Proteus tool is retired.
 
 | Script within a package | Effect                                                       |
 | ----------------------- | ------------------------------------------------------------ |
-| `proteus/provision.sh`  | Create or update the package’s entities                      |
-| `proteus/reset.sh`      | Delete the declared entities and provision them again        |
-| `proteus/remove.sh`     | Delete the declared entities                                 |
+| `provision/provision.sh` | Create or update the package’s entities                     |
+| `provision/reset.sh`     | Delete the declared entities and provision them again       |
+| `provision/remove.sh`    | Delete the declared entities                                |
 | `tests/check.sh`        | Exercise the example’s claims. Check for data changes before running. |
 
 See [CONVENTIONS.md](CONVENTIONS.md) for identity, dependencies, behaviour and package structure.
@@ -171,4 +172,4 @@ See [CONVENTIONS.md](CONVENTIONS.md) for identity, dependencies, behaviour and p
 
 Version 0.3 includes eight application examples, Anatomy, three ecosystems and ten patterns. Multi-server interaction, federation, ONE Record and multi-party governance are future topics.
 
-This repository is private pending a licence decision. Please do not redistribute its contents.
+No licence file is included yet, so redistribution terms are not granted.

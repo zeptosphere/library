@@ -1,7 +1,7 @@
 {
   "name": "projects",
   "version": "0.1.0",
-  "summary": "Activities, dependencies, deadlines and progress \u2014 computed by the project entity, not the application.",
+  "summary": "Activities, dependencies, deadlines and progress — computed by the project entity, not the application.",
   "demonstrates": [
     "emergent structure",
     "class objects",
@@ -24,11 +24,6 @@
     "urn:dev:library:activity:ecosystem",
     "urn:dev:library:activity:page"
   ],
-  "proteus": {
-    "setup": "proteus/setup.proteus",
-    "reset": "proteus/reset.sh",
-    "remove": "proteus/remove.sh"
-  },
   "app": {
     "entry": "app/index.html",
     "mount": "projects",
@@ -36,7 +31,11 @@
   },
   "requires": {
     "server": "morpheus",
-    "proteus": "v1.0.0",
     "external": []
+  },
+  "provision": {
+    "setup": "provision/setup.json",
+    "reset": "provision/reset.sh",
+    "remove": "provision/remove.sh"
   }
 }

@@ -1,0 +1,27 @@
+{
+  "entities": [
+    {
+      "name": "clock",
+      "id": "urn:dev:pattern:clock",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Clock",
+        "category": "patterns",
+        "slug": "clock",
+        "title": "Clock",
+        "ticks": {
+          "$keep": 0
+        },
+        "_private": {
+          "schedule": {
+            "hook": "onTick",
+            "interval": "10s"
+          }
+        }
+      },
+      "hooks": {
+        "onTick": "def run(obj, params, save, load, delete):\n    obj[\"ticks\"] = int(obj.get(\"ticks\") or 0) + 1\n    save(obj)\n    return {\"ticks\": obj[\"ticks\"]}\n"
+      }
+    }
+  ]
+}

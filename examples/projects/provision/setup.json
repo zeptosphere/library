@@ -1,0 +1,217 @@
+{
+  "entities": [
+    {
+      "name": "classId",
+      "id": "urn:dev:library:class:activity",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Class",
+        "category": "projects",
+        "title": "Activity",
+        "slug": "class-activity",
+        "description": "The structure an Activity entity is expected to have. A class is an entity: it has an identity, a version, and a hook that can check others against it.",
+        "required": {
+          "$keep": [
+            "title",
+            "status"
+          ]
+        },
+        "statuses": {
+          "$keep": [
+            "todo",
+            "doing",
+            "done"
+          ]
+        },
+        "fields": {
+          "$keep": {
+            "title": "what the activity is",
+            "status": "todo | doing | done",
+            "deadline": "a date, or null",
+            "dependsOn": "identities of activities that must be done first",
+            "project": "the project this activity belongs to"
+          }
+        }
+      },
+      "hooks": {
+        "check": "def run(obj, params, save, load, delete):\n    aid = params.get(\"id\")\n    subject = load(aid) if aid else None\n    if not subject:\n        return {\"ok\": False, \"violations\": [\"no activity with that identity\"]}\n    violations = []\n    for field in (obj.get(\"required\") or []):\n        if subject.get(field) in (None, \"\", [], {}):\n            violations.append(\"missing \" + field)\n    if subject.get(\"status\") not in (obj.get(\"statuses\") or []):\n        violations.append(\"status is not one of \" + \", \".join(obj.get(\"statuses\") or []))\n    return {\"ok\": not violations, \"violations\": violations, \"checked\": aid}\n"
+      }
+    },
+    {
+      "name": "projectId",
+      "id": "urn:dev:library:project:library",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Project",
+        "category": "projects",
+        "title": "Ship Library v0.1",
+        "slug": "ship-library",
+        "status": "open",
+        "note": "Three examples, one ecosystem, and a packaging format that the next eight examples can follow.",
+        "activities": {
+          "$keep": [
+            "urn:dev:library:activity:format",
+            "urn:dev:library:activity:notes",
+            "urn:dev:library:activity:mindmap",
+            "urn:dev:library:activity:projects",
+            "urn:dev:library:activity:ecosystem",
+            "urn:dev:library:activity:page"
+          ]
+        }
+      },
+      "hooks": {
+        "recompute": "def run(obj, params, save, load, delete):\n    ids = obj.get(\"activities\") or []\n    done = 0\n    blocked = 0\n    state = {}\n    for aid in ids:\n        a = load(aid)\n        if not a:\n            continue\n        waiting = []\n        for dep in (a.get(\"dependsOn\") or []):\n            d = load(dep)\n            if d and d.get(\"status\") != \"done\":\n                waiting.append(d.get(\"title\") or dep)\n        a[\"blocked\"] = bool(waiting)\n        a[\"waitingOn\"] = waiting\n        save(a)\n        state[aid] = {\"title\": a.get(\"title\"), \"status\": a.get(\"status\"), \"blocked\": bool(waiting), \"waitingOn\": waiting}\n        if a.get(\"status\") == \"done\":\n            done += 1\n        if waiting:\n            blocked += 1\n    obj[\"progress\"] = int(1000.0 * done / len(ids)) / 10.0 if ids else 0.0\n    obj[\"done\"] = done\n    obj[\"blocked\"] = blocked\n    obj[\"computedAt\"] = params.get(\"at\") or obj.get(\"computedAt\")\n    save(obj)\n    return {\"progress\": obj[\"progress\"], \"done\": done, \"blocked\": blocked, \"activities\": state}\n"
+      }
+    },
+    {
+      "name": "a1",
+      "id": "urn:dev:library:activity:format",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Activity",
+        "category": "projects",
+        "title": "Fix the packaging format",
+        "slug": "format",
+        "status": {
+          "$keep": "done"
+        },
+        "deadline": {
+          "$keep": "2026-12-13"
+        },
+        "dependsOn": {
+          "$keep": []
+        },
+        "project": {
+          "$keep": "urn:dev:library:project:library"
+        }
+      }
+    },
+    {
+      "name": "a2",
+      "id": "urn:dev:library:activity:notes",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Activity",
+        "category": "projects",
+        "title": "Package Notes",
+        "slug": "notes",
+        "status": {
+          "$keep": "done"
+        },
+        "deadline": {
+          "$keep": "2026-12-14"
+        },
+        "dependsOn": {
+          "$keep": [
+            "urn:dev:library:activity:format"
+          ]
+        },
+        "project": {
+          "$keep": "urn:dev:library:project:library"
+        }
+      }
+    },
+    {
+      "name": "a3",
+      "id": "urn:dev:library:activity:mindmap",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Activity",
+        "category": "projects",
+        "title": "Package Mind Map",
+        "slug": "mindmap",
+        "status": {
+          "$keep": "doing"
+        },
+        "deadline": {
+          "$keep": "2026-12-15"
+        },
+        "dependsOn": {
+          "$keep": [
+            "urn:dev:library:activity:format"
+          ]
+        },
+        "project": {
+          "$keep": "urn:dev:library:project:library"
+        }
+      }
+    },
+    {
+      "name": "a4",
+      "id": "urn:dev:library:activity:projects",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Activity",
+        "category": "projects",
+        "title": "Package Projects",
+        "slug": "projects",
+        "status": {
+          "$keep": "todo"
+        },
+        "deadline": {
+          "$keep": "2026-12-16"
+        },
+        "dependsOn": {
+          "$keep": [
+            "urn:dev:library:activity:format"
+          ]
+        },
+        "project": {
+          "$keep": "urn:dev:library:project:library"
+        }
+      }
+    },
+    {
+      "name": "a5",
+      "id": "urn:dev:library:activity:ecosystem",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Activity",
+        "category": "projects",
+        "title": "Wire the personal workspace ecosystem",
+        "slug": "ecosystem",
+        "status": {
+          "$keep": "todo"
+        },
+        "deadline": {
+          "$keep": "2026-12-18"
+        },
+        "dependsOn": {
+          "$keep": [
+            "urn:dev:library:activity:notes",
+            "urn:dev:library:activity:mindmap",
+            "urn:dev:library:activity:projects"
+          ]
+        },
+        "project": {
+          "$keep": "urn:dev:library:project:library"
+        }
+      }
+    },
+    {
+      "name": "a6",
+      "id": "urn:dev:library:activity:page",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Activity",
+        "category": "projects",
+        "title": "Publish the Library page",
+        "slug": "page",
+        "status": {
+          "$keep": "todo"
+        },
+        "deadline": {
+          "$keep": "2026-12-19"
+        },
+        "dependsOn": {
+          "$keep": [
+            "urn:dev:library:activity:ecosystem"
+          ]
+        },
+        "project": {
+          "$keep": "urn:dev:library:project:library"
+        }
+      }
+    }
+  ]
+}

@@ -17,11 +17,6 @@
   "entities": [
     "urn:dev:library:hub:intelligent"
   ],
-  "proteus": {
-    "setup": "proteus/setup.proteus",
-    "reset": "proteus/reset.sh",
-    "remove": "proteus/remove.sh"
-  },
   "app": {
     "entry": "app/index.html",
     "mount": "chain",
@@ -29,10 +24,14 @@
   },
   "requires": {
     "server": "morpheus",
-    "proteus": "v1.0.0",
     "external": [
       "examples/activity-finder",
       "examples/research-workspace"
     ]
+  },
+  "provision": {
+    "setup": "provision/setup.json",
+    "reset": "provision/reset.sh",
+    "remove": "provision/remove.sh"
   }
 }

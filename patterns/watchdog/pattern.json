@@ -1,0 +1,36 @@
+{
+  "entities": [
+    {
+      "name": "dog",
+      "id": "urn:dev:pattern:watchdog",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Watchdog",
+        "category": "patterns",
+        "slug": "watchdog",
+        "title": "Watchdog",
+        "watches": {
+          "$keep": "urn:dev:pattern:clock"
+        },
+        "expect": {
+          "$keep": "Clock"
+        },
+        "alarm": {
+          "$keep": false
+        },
+        "checks": {
+          "$keep": 0
+        },
+        "_private": {
+          "schedule": {
+            "hook": "onTick",
+            "interval": "15s"
+          }
+        }
+      },
+      "hooks": {
+        "onTick": "def run(obj, params, save, load, delete):\n    watched = load(obj.get(\"watches\") or \"\")\n    obj[\"checks\"] = int(obj.get(\"checks\") or 0) + 1\n    if not watched:\n        obj[\"alarm\"] = True\n        obj[\"reason\"] = \"the watched entity cannot be read\"\n    elif watched.get(\"@type\") != (obj.get(\"expect\") or \"Clock\"):\n        obj[\"alarm\"] = True\n        obj[\"reason\"] = \"unexpected type \" + str(watched.get(\"@type\"))\n    elif int(watched.get(\"ticks\") or 0) == int(obj.get(\"lastSeen\") or -1):\n        obj[\"alarm\"] = True\n        obj[\"reason\"] = \"no ticks since the last check\"\n    else:\n        obj[\"alarm\"] = False\n        obj[\"reason\"] = \"ok\"\n    obj[\"lastSeen\"] = int(watched.get(\"ticks\") or 0) if watched else None\n    save(obj)\n    return {\"alarm\": obj[\"alarm\"], \"reason\": obj[\"reason\"]}\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "entities": [
+    {
+      "name": "finder",
+      "id": "urn:dev:library:finder:activities",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Finder",
+        "category": "activity-finder",
+        "slug": "activities",
+        "title": "Things worth doing",
+        "catalogue": "__BASE__/finder/catalogue.json",
+        "tags": {
+          "$keep": [
+            "walking",
+            "music",
+            "markets",
+            "astronomy",
+            "food"
+          ]
+        },
+        "seen": {
+          "$keep": []
+        },
+        "discovered": {
+          "$keep": []
+        },
+        "polls": {
+          "$keep": 0
+        },
+        "kept": {
+          "$keep": 0
+        },
+        "skipped": {
+          "$keep": 0
+        },
+        "lastRun": {
+          "$keep": null
+        },
+        "lastError": {
+          "$keep": null
+        },
+        "_private": {
+          "schedule": {
+            "hook": "onTick",
+            "interval": "30s"
+          }
+        }
+      },
+      "hooks": {
+        "onTick": "def run(obj, params, save, load, delete):\n    url = params.get(\"url\") or obj.get(\"catalogue\")\n    try:\n        body = http_get(url)\n    except Exception as exc:\n        obj[\"lastError\"] = str(exc)[:200]\n        save(obj)\n        return {\"error\": obj[\"lastError\"]}\n    data = json.loads(body) if isinstance(body, str) else body\n    items = data.get(\"items\") or []\n    interests = []\n    profile = load(\"urn:dev:library:profile:reader\")\n    if isinstance(profile, dict):\n        interests = [str(t).lower() for t in (profile.get(\"interests\") or [])]\n    seen = obj.get(\"seen\") or []\n    found = obj.get(\"discovered\") or []\n    kept = int(obj.get(\"kept\") or 0)\n    skipped = int(obj.get(\"skipped\") or 0)\n    new = 0\n    for item in items:\n        source_id = str(item.get(\"id\") or item.get(\"title\") or \"\").strip()\n        if not source_id:\n            continue\n        if source_id in seen:\n            continue\n        tags = [str(t).lower() for t in (item.get(\"tags\") or [])]\n        score = 0\n        for tag in tags:\n            if tag in interests:\n                score = score + 1\n        identity = \"urn:dev:library:event:\" + str(item.get(\"slug\") or source_id).replace(\"/\", \"-\").replace(\" \", \"-\")[:60]\n        record = {\n            \"@context\": \"https://sodea.org/context/1\",\n            \"@id\": identity,\n            \"@type\": \"Activity\",\n            \"category\": \"activity-finder\",\n            \"slug\": str(item.get(\"slug\") or source_id)[:60].replace(\"/\", \"-\").replace(\" \", \"-\"),\n            \"title\": item.get(\"title\"),\n            \"town\": item.get(\"town\"),\n            \"venue\": item.get(\"venue\"),\n            \"starts\": item.get(\"starts\"),\n            \"cost\": item.get(\"cost\"),\n            \"tags\": tags,\n            \"summary\": item.get(\"summary\"),\n            \"sourceId\": source_id,\n            \"source\": obj.get(\"title\"),\n            \"foundBy\": obj.get(\"@id\"),\n            \"score\": score,\n            \"matched\": [t for t in tags if t in interests],\n            \"status\": \"new\",\n            \"foundAt\": datetime_now().isoformat(timespec=\"seconds\")\n        }\n        save(record)\n        seen.append(source_id)\n        if identity not in found:\n            found.append(identity)\n        new = new + 1\n        if score > 0:\n            kept = kept + 1\n        else:\n            skipped = skipped + 1\n    obj[\"seen\"] = seen\n    obj[\"discovered\"] = found\n    obj[\"kept\"] = kept\n    obj[\"skipped\"] = skipped\n    obj[\"polls\"] = int(obj.get(\"polls\") or 0) + 1\n    obj[\"lastRun\"] = datetime_now().isoformat(timespec=\"seconds\")\n    obj[\"lastError\"] = None\n    save(obj)\n    return {\"new\": new, \"kept\": kept, \"skipped\": skipped, \"polls\": obj[\"polls\"]}\n",
+        "rescore": "def run(obj, params, save, load, delete):\n    # A deliberate operation, not something the schedule does: rescoring changes what the past is\n    # said to have meant, so it happens when someone asks for it.\n    profile = load(\"urn:dev:library:profile:reader\")\n    interests = []\n    if isinstance(profile, dict):\n        interests = [str(t).lower() for t in (profile.get(\"interests\") or [])]\n    changed = 0\n    for identity in (obj.get(\"discovered\") or []):\n        record = load(identity)\n        if not isinstance(record, dict):\n            continue\n        tags = [str(t).lower() for t in (record.get(\"tags\") or [])]\n        score = 0\n        for tag in tags:\n            if tag in interests:\n                score = score + 1\n        if score != int(record.get(\"score\") or 0):\n            record[\"score\"] = score\n            record[\"matched\"] = [t for t in tags if t in interests]\n            save(record)\n            changed = changed + 1\n    obj[\"rescoredAt\"] = datetime_now().isoformat(timespec=\"seconds\")\n    save(obj)\n    return {\"rescored\": changed, \"interests\": interests}\n"
+      }
+    },
+    {
+      "name": "reader",
+      "id": "urn:dev:library:profile:reader",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Reader",
+        "category": "activity-finder",
+        "slug": "reader",
+        "title": "The reader",
+        "interests": {
+          "$keep": [
+            "walking",
+            "astronomy"
+          ]
+        },
+        "marked": {
+          "$keep": {}
+        }
+      }
+    }
+  ]
+}

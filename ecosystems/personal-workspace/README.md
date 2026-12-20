@@ -16,10 +16,10 @@ map displays, with no synchronisation and no second copy.
 ## Run it
 
 ```bash
-bash ../../examples/notes/proteus/provision.sh
-bash ../../examples/mind-map/proteus/provision.sh
-bash ../../examples/projects/proteus/provision.sh
-bash proteus/provision.sh
+bash ../../examples/notes/provision/provision.sh
+bash ../../examples/mind-map/provision/provision.sh
+bash ../../examples/projects/provision/provision.sh
+bash provision/provision.sh
 bash tests/check.sh
 ```
 

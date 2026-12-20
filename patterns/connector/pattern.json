@@ -1,0 +1,30 @@
+{
+  "entities": [
+    {
+      "name": "conn",
+      "id": "urn:dev:pattern:connector",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Connector",
+        "category": "patterns",
+        "slug": "connector",
+        "title": "Connector",
+        "url": {
+          "$keep": "https://example.org"
+        },
+        "snippet": {
+          "$keep": ""
+        },
+        "lastBytes": {
+          "$keep": 0
+        },
+        "polls": {
+          "$keep": 0
+        }
+      },
+      "hooks": {
+        "poll": "def run(obj, params, save, load, delete):\n    url = params.get(\"url\") or obj.get(\"url\")\n    body = http_get(url)\n    text = body if isinstance(body, str) else str(body)\n    obj[\"lastBytes\"] = len(text)\n    obj[\"snippet\"] = text[:120]\n    obj[\"polls\"] = int(obj.get(\"polls\") or 0) + 1\n    save(obj)\n    return {\"bytes\": obj[\"lastBytes\"], \"snippet\": obj[\"snippet\"]}\n"
+      }
+    }
+  ]
+}

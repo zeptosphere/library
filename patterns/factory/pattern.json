@@ -1,0 +1,21 @@
+{
+  "entities": [
+    {
+      "name": "factory",
+      "id": "urn:dev:pattern:factory",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Factory",
+        "category": "patterns",
+        "slug": "factory",
+        "title": "Factory",
+        "minted": {
+          "$keep": []
+        }
+      },
+      "hooks": {
+        "mint": "def run(obj, params, save, load, delete):\n    name = params.get(\"name\") or \"child\"\n    identity = \"urn:dev:pattern:minted:\" + name\n    child = {\n        \"@context\": \"https://sodea.org/context/1\",\n        \"@id\": identity,\n        \"@type\": \"Minted\",\n        \"category\": \"patterns\",\n        \"slug\": \"minted-\" + name,\n        \"title\": name,\n        \"madeBy\": obj.get(\"@id\"),\n    }\n    save(child)\n    made = obj.get(\"minted\") or []\n    if identity not in made:\n        made.append(identity)\n    obj[\"minted\"] = made\n    save(obj)\n    return {\"created\": identity}\n"
+      }
+    }
+  ]
+}

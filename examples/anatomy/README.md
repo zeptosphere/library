@@ -12,7 +12,7 @@ The three objects the [Morpheus chapters](https://zeptosphere.org/build/morpheus
 ## Run it
 
 ```bash
-bash proteus/provision.sh
+bash provision/provision.sh
 ```
 
 Then, against the same server:
@@ -34,7 +34,7 @@ In Iris the monitor will measure on its own every five seconds, provided the ser
 
 ## Reset and remove
 
-`proteus/reset.sh` restores these six objects and deletes nothing else. `proteus/remove.sh` deletes exactly the identities in `entities.txt`, so the example can be taken out of a space that holds other things.
+`provision/reset.sh` restores these six objects and deletes nothing else. `provision/remove.sh` deletes exactly the identities in `entities.txt`, so the example can be taken out of a space that holds other things.
 
 ## What it does not show
 

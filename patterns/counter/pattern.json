@@ -1,0 +1,25 @@
+{
+  "entities": [
+    {
+      "name": "counter",
+      "id": "urn:dev:pattern:counter",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Counter",
+        "category": "patterns",
+        "slug": "counter",
+        "title": "Counter",
+        "value": {
+          "$keep": 0
+        },
+        "calls": {
+          "$keep": 0
+        }
+      },
+      "hooks": {
+        "increment": "def run(obj, params, save, load, delete):\n    step = int(params.get(\"by\") or 1)\n    obj[\"value\"] = int(obj.get(\"value\") or 0) + step\n    obj[\"calls\"] = int(obj.get(\"calls\") or 0) + 1\n    save(obj)\n    return {\"value\": obj[\"value\"], \"calls\": obj[\"calls\"]}\n",
+        "reset": "def run(obj, params, save, load, delete):\n    obj[\"value\"] = 0\n    save(obj)\n    return {\"value\": 0}\n"
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "sensor-monitor",
   "version": "0.2.0",
-  "summary": "Sensors that measure, judge against their own thresholds and keep their history \u2014 with two applications that compute nothing.",
+  "summary": "Sensors that measure, judge against their own thresholds and keep their history — with two applications that compute nothing.",
   "demonstrates": [
     "events",
     "time series",
@@ -16,11 +16,6 @@
     "urn:dev:library:sensor:kiln",
     "urn:dev:library:sensor:press"
   ],
-  "proteus": {
-    "setup": "proteus/setup.proteus",
-    "reset": "proteus/reset.sh",
-    "remove": "proteus/remove.sh"
-  },
   "apps": [
     {
       "entry": "app/index.html",
@@ -35,7 +30,11 @@
   ],
   "requires": {
     "server": "morpheus",
-    "proteus": "v1.0.0",
     "external": []
+  },
+  "provision": {
+    "setup": "provision/setup.json",
+    "reset": "provision/reset.sh",
+    "remove": "provision/remove.sh"
   }
 }

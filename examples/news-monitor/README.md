@@ -16,7 +16,7 @@ already seen, and create an article entity for each new item.
 ## Run it
 
 ```bash
-bash proteus/provision.sh     # needs the fixture served at /feed/ — see below
+bash provision/provision.sh     # needs the fixture served at /feed/ — see below
 bash tests/check.sh
 ```
 

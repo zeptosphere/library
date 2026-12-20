@@ -1,0 +1,111 @@
+{
+  "entities": [
+    {
+      "name": "kiln",
+      "id": "urn:dev:library:sensor:kiln",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Sensor",
+        "category": "sensor-monitor",
+        "slug": "kiln",
+        "title": "Kiln temperature",
+        "unit": {
+          "$keep": "°C"
+        },
+        "threshold": {
+          "$keep": 28.0
+        },
+        "baseline": {
+          "$keep": 21.0
+        },
+        "spread": {
+          "$keep": 120
+        },
+        "seed": {
+          "$keep": 7
+        },
+        "value": {
+          "$keep": 21.0
+        },
+        "status": {
+          "$keep": "ok"
+        },
+        "breach": {
+          "$keep": false
+        },
+        "measurements": {
+          "$keep": []
+        },
+        "recorded": {
+          "$keep": 0
+        },
+        "alerts": {
+          "$keep": 0
+        },
+        "_private": {
+          "schedule": {
+            "hook": "onTick",
+            "interval": "5s"
+          }
+        }
+      },
+      "hooks": {
+        "onTick": "def run(obj, params, save, load, delete):\n    seed = int(obj.get(\"seed\") or 7)\n    seed = (seed * 1103515245 + 12345) % 2147483648\n    spread = int(obj.get(\"spread\") or 120)\n    value = float(obj.get(\"baseline\") or 0) + ((seed % spread) - spread / 4) / 10.0\n    value = int(value * 10) / 10.0\n    threshold = float(obj.get(\"threshold\") or 0)\n    breach = value >= threshold\n    history = obj.get(\"measurements\") or []\n    history.append({\n        \"at\": datetime_now().isoformat(timespec=\"seconds\"),\n        \"value\": value,\n        \"breach\": breach\n    })\n    if len(history) > 200:\n        history = history[-200:]\n    obj[\"measurements\"] = history\n    obj[\"seed\"] = seed\n    obj[\"value\"] = value\n    obj[\"breach\"] = breach\n    obj[\"status\"] = \"breach\" if breach else \"ok\"\n    obj[\"recorded\"] = int(obj.get(\"recorded\") or 0) + 1\n    if breach:\n        obj[\"alerts\"] = int(obj.get(\"alerts\") or 0) + 1\n        obj[\"lastAlert\"] = value\n    save(obj)\n    return {\"value\": value, \"breach\": breach, \"alerts\": obj[\"alerts\"]}\n",
+        "judge": "def run(obj, params, save, load, delete):\n    value = float(params.get(\"value\") or obj.get(\"value\") or 0)\n    threshold = float(obj.get(\"threshold\") or 0)\n    breach = value >= threshold\n    return {\"value\": value, \"threshold\": threshold, \"breach\": breach, \"headroom\": threshold - value}\n"
+      }
+    },
+    {
+      "name": "press",
+      "id": "urn:dev:library:sensor:press",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Sensor",
+        "category": "sensor-monitor",
+        "slug": "press",
+        "title": "Press pressure",
+        "unit": {
+          "$keep": "bar"
+        },
+        "threshold": {
+          "$keep": 6.0
+        },
+        "baseline": {
+          "$keep": 4.2
+        },
+        "spread": {
+          "$keep": 36
+        },
+        "seed": {
+          "$keep": 19
+        },
+        "value": {
+          "$keep": 4.2
+        },
+        "status": {
+          "$keep": "ok"
+        },
+        "breach": {
+          "$keep": false
+        },
+        "measurements": {
+          "$keep": []
+        },
+        "recorded": {
+          "$keep": 0
+        },
+        "alerts": {
+          "$keep": 0
+        },
+        "_private": {
+          "schedule": {
+            "hook": "onTick",
+            "interval": "7s"
+          }
+        }
+      },
+      "hooks": {
+        "onTick": "def run(obj, params, save, load, delete):\n    seed = int(obj.get(\"seed\") or 19)\n    seed = (seed * 1103515245 + 12345) % 2147483648\n    spread = int(obj.get(\"spread\") or 120)\n    value = float(obj.get(\"baseline\") or 0) + ((seed % spread) - spread / 4) / 10.0\n    value = int(value * 10) / 10.0\n    threshold = float(obj.get(\"threshold\") or 0)\n    breach = value >= threshold\n    history = obj.get(\"measurements\") or []\n    history.append({\n        \"at\": datetime_now().isoformat(timespec=\"seconds\"),\n        \"value\": value,\n        \"breach\": breach\n    })\n    if len(history) > 200:\n        history = history[-200:]\n    obj[\"measurements\"] = history\n    obj[\"seed\"] = seed\n    obj[\"value\"] = value\n    obj[\"breach\"] = breach\n    obj[\"status\"] = \"breach\" if breach else \"ok\"\n    obj[\"recorded\"] = int(obj.get(\"recorded\") or 0) + 1\n    if breach:\n        obj[\"alerts\"] = int(obj.get(\"alerts\") or 0) + 1\n        obj[\"lastAlert\"] = value\n    save(obj)\n    return {\"value\": value, \"breach\": breach, \"alerts\": obj[\"alerts\"]}\n"
+      }
+    }
+  ]
+}

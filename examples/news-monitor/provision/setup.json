@@ -1,0 +1,94 @@
+{
+  "entities": [
+    {
+      "name": "cargo",
+      "id": "urn:dev:library:feed:cargo",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Feed",
+        "category": "news-monitor",
+        "slug": "cargo",
+        "title": "Air cargo briefing",
+        "url": "__BASE__/feed/sample-feed.json",
+        "filter": {
+          "$keep": "cargo"
+        },
+        "interval": {
+          "$keep": "20s"
+        },
+        "seen": {
+          "$keep": []
+        },
+        "articles": {
+          "$keep": []
+        },
+        "accepted": {
+          "$keep": 0
+        },
+        "rejected": {
+          "$keep": 0
+        },
+        "polls": {
+          "$keep": 0
+        },
+        "lastPoll": {
+          "$keep": null
+        },
+        "_private": {
+          "schedule": {
+            "hook": "onTick",
+            "interval": "20s"
+          }
+        }
+      },
+      "hooks": {
+        "onTick": "def run(obj, params, save, load, delete):\n    url = params.get(\"url\") or obj.get(\"url\")\n    try:\n        body = http_get(url)\n    except Exception as exc:\n        obj[\"lastError\"] = str(exc)[:200]\n        save(obj)\n        return {\"error\": obj[\"lastError\"]}\n    data = json.loads(body) if isinstance(body, str) else body\n    items = data.get(\"items\") or [] if isinstance(data, dict) else []\n    want = str(obj.get(\"filter\") or \"\").lower()\n    seen = obj.get(\"seen\") or []\n    kept = obj.get(\"articles\") or []\n    new = 0\n    accepted = int(obj.get(\"accepted\") or 0)\n    rejected = int(obj.get(\"rejected\") or 0)\n    for item in items:\n        guid = str(item.get(\"guid\") or item.get(\"link\") or item.get(\"title\") or \"\")\n        if not guid:\n            continue\n        haystack = \" \".join([\n            str(item.get(\"title\") or \"\"), str(item.get(\"summary\") or \"\"),\n            \" \".join(item.get(\"tags\") or [])\n        ]).lower()\n        if want and want not in haystack:\n            if guid not in seen:\n                seen.append(guid)\n                rejected = rejected + 1\n            continue\n        if guid in seen:\n            continue\n        identity = \"urn:dev:library:article:\" + str(item.get(\"slug\") or guid).replace(\"/\", \"-\").replace(\" \", \"-\")[:60]\n        article = {\n            \"@context\": \"https://sodea.org/context/1\",\n            \"@id\": identity,\n            \"@type\": \"Article\",\n            \"title\": item.get(\"title\"),\n            \"summary\": item.get(\"summary\"),\n            \"link\": item.get(\"link\"),\n            \"source\": obj.get(\"title\"),\n            \"feed\": obj.get(\"@id\"),\n            \"published\": item.get(\"published\"),\n            \"tags\": item.get(\"tags\") or [],\n            \"guid\": guid,\n            \"captured\": datetime_now().isoformat(timespec=\"seconds\")\n        }\n        article[\"category\"] = \"news-monitor\"\n        article[\"slug\"] = str(item.get(\"slug\") or guid)[:60].replace(\"/\", \"-\").replace(\" \", \"-\")\n        save(article)\n        seen.append(guid)\n        if identity not in kept:\n            kept.append(identity)\n        accepted = accepted + 1\n        new = new + 1\n    obj[\"seen\"] = seen\n    obj[\"articles\"] = kept\n    obj[\"accepted\"] = accepted\n    obj[\"rejected\"] = rejected\n    obj[\"polls\"] = int(obj.get(\"polls\") or 0) + 1\n    obj[\"lastPoll\"] = datetime_now().isoformat(timespec=\"seconds\")\n    obj[\"lastError\"] = None\n    save(obj)\n    return {\"new\": new, \"accepted\": accepted, \"rejected\": rejected, \"polls\": obj[\"polls\"]}\n"
+      }
+    },
+    {
+      "name": "tech",
+      "id": "urn:dev:library:feed:automation",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Feed",
+        "category": "news-monitor",
+        "slug": "automation",
+        "title": "Automation notes",
+        "url": "__BASE__/feed/sample-feed.json",
+        "filter": {
+          "$keep": "agent"
+        },
+        "interval": {
+          "$keep": "30s"
+        },
+        "seen": {
+          "$keep": []
+        },
+        "articles": {
+          "$keep": []
+        },
+        "accepted": {
+          "$keep": 0
+        },
+        "rejected": {
+          "$keep": 0
+        },
+        "polls": {
+          "$keep": 0
+        },
+        "lastPoll": {
+          "$keep": null
+        },
+        "_private": {
+          "schedule": {
+            "hook": "onTick",
+            "interval": "30s"
+          }
+        }
+      },
+      "hooks": {
+        "onTick": "def run(obj, params, save, load, delete):\n    url = params.get(\"url\") or obj.get(\"url\")\n    try:\n        body = http_get(url)\n    except Exception as exc:\n        obj[\"lastError\"] = str(exc)[:200]\n        save(obj)\n        return {\"error\": obj[\"lastError\"]}\n    data = json.loads(body) if isinstance(body, str) else body\n    items = data.get(\"items\") or [] if isinstance(data, dict) else []\n    want = str(obj.get(\"filter\") or \"\").lower()\n    seen = obj.get(\"seen\") or []\n    kept = obj.get(\"articles\") or []\n    new = 0\n    accepted = int(obj.get(\"accepted\") or 0)\n    rejected = int(obj.get(\"rejected\") or 0)\n    for item in items:\n        guid = str(item.get(\"guid\") or item.get(\"link\") or item.get(\"title\") or \"\")\n        if not guid:\n            continue\n        haystack = \" \".join([\n            str(item.get(\"title\") or \"\"), str(item.get(\"summary\") or \"\"),\n            \" \".join(item.get(\"tags\") or [])\n        ]).lower()\n        if want and want not in haystack:\n            if guid not in seen:\n                seen.append(guid)\n                rejected = rejected + 1\n            continue\n        if guid in seen:\n            continue\n        identity = \"urn:dev:library:article:\" + str(item.get(\"slug\") or guid).replace(\"/\", \"-\").replace(\" \", \"-\")[:60]\n        article = {\n            \"@context\": \"https://sodea.org/context/1\",\n            \"@id\": identity,\n            \"@type\": \"Article\",\n            \"title\": item.get(\"title\"),\n            \"summary\": item.get(\"summary\"),\n            \"link\": item.get(\"link\"),\n            \"source\": obj.get(\"title\"),\n            \"feed\": obj.get(\"@id\"),\n            \"published\": item.get(\"published\"),\n            \"tags\": item.get(\"tags\") or [],\n            \"guid\": guid,\n            \"captured\": datetime_now().isoformat(timespec=\"seconds\")\n        }\n        article[\"category\"] = \"news-monitor\"\n        article[\"slug\"] = str(item.get(\"slug\") or guid)[:60].replace(\"/\", \"-\").replace(\" \", \"-\")\n        save(article)\n        seen.append(guid)\n        if identity not in kept:\n            kept.append(identity)\n        accepted = accepted + 1\n        new = new + 1\n    obj[\"seen\"] = seen\n    obj[\"articles\"] = kept\n    obj[\"accepted\"] = accepted\n    obj[\"rejected\"] = rejected\n    obj[\"polls\"] = int(obj.get(\"polls\") or 0) + 1\n    obj[\"lastPoll\"] = datetime_now().isoformat(timespec=\"seconds\")\n    obj[\"lastError\"] = None\n    save(obj)\n    return {\"new\": new, \"accepted\": accepted, \"rejected\": rejected, \"polls\": obj[\"polls\"]}\n"
+      }
+    }
+  ]
+}

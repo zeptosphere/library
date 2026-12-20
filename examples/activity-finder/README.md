@@ -18,7 +18,7 @@ That distinction is the point: an entity can hold a judgement, and holding it me
 ## Run it
 
 ```bash
-bash proteus/provision.sh
+bash provision/provision.sh
 bash tests/check.sh          # 10 checks
 
 # look now, without waiting for the schedule

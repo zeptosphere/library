@@ -1,0 +1,52 @@
+{
+  "entities": [
+    {
+      "name": "board",
+      "id": "urn:dev:ecosystem:board",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Board",
+        "category": "monitoring-environment",
+        "slug": "board",
+        "title": "Operations board",
+        "sensors": {
+          "$keep": [
+            "urn:dev:library:sensor:kiln",
+            "urn:dev:library:sensor:press"
+          ]
+        },
+        "feeds": {
+          "$keep": [
+            "urn:dev:library:feed:cargo",
+            "urn:dev:library:feed:automation"
+          ]
+        },
+        "portfolios": {
+          "$keep": [
+            "urn:dev:library:portfolio:main"
+          ]
+        },
+        "monitors": {
+          "$keep": [
+            "urn:dev:library:monitor:drift"
+          ]
+        },
+        "summary": {
+          "$keep": {}
+        },
+        "refreshed": {
+          "$keep": null
+        },
+        "_private": {
+          "schedule": {
+            "hook": "onTick",
+            "interval": "15s"
+          }
+        }
+      },
+      "hooks": {
+        "onTick": "def run(obj, params, save, load, delete):\n    sensors = []\n    for identity in (obj.get(\"sensors\") or []):\n        s = load(identity)\n        if not s:\n            continue\n        sensors.append({\n            \"id\": identity, \"title\": s.get(\"title\"), \"value\": s.get(\"value\"),\n            \"unit\": s.get(\"unit\"), \"threshold\": s.get(\"threshold\"),\n            \"breach\": bool(s.get(\"breach\")), \"recorded\": s.get(\"recorded\"),\n            \"alerts\": s.get(\"alerts\")\n        })\n    feeds = []\n    for identity in (obj.get(\"feeds\") or []):\n        f = load(identity)\n        if not f:\n            continue\n        feeds.append({\n            \"id\": identity, \"title\": f.get(\"title\"), \"accepted\": f.get(\"accepted\"),\n            \"rejected\": f.get(\"rejected\"), \"polls\": f.get(\"polls\"), \"lastPoll\": f.get(\"lastPoll\")\n        })\n    portfolios = []\n    for identity in (obj.get(\"portfolios\") or []):\n        p = load(identity)\n        if not p:\n            continue\n        portfolios.append({\n            \"id\": identity, \"title\": p.get(\"title\"), \"value\": p.get(\"value\"),\n            \"pnl\": p.get(\"pnl\"), \"driftPct\": p.get(\"driftPct\"), \"currency\": p.get(\"currency\")\n        })\n    monitors = []\n    for identity in (obj.get(\"monitors\") or []):\n        m = load(identity)\n        if not m:\n            continue\n        monitors.append({\n            \"id\": identity, \"title\": m.get(\"title\"), \"status\": m.get(\"status\"),\n            \"observed\": m.get(\"observed\"), \"limit\": m.get(\"limit\"), \"alerts\": m.get(\"alerts\")\n        })\n    breaches = 0\n    for s in sensors:\n        if s.get(\"breach\"):\n            breaches = breaches + 1\n    for m in monitors:\n        if m.get(\"status\") == \"breach\":\n            breaches = breaches + 1\n    obj[\"summary\"] = {\"sensors\": sensors, \"feeds\": feeds, \"portfolios\": portfolios,\n                      \"monitors\": monitors, \"breaches\": breaches}\n    obj[\"refreshed\"] = datetime_now().isoformat(timespec=\"seconds\")\n    save(obj)\n    return {\"breaches\": breaches, \"sensors\": len(sensors), \"feeds\": len(feeds),\n            \"portfolios\": len(portfolios)}\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "entities": [
+    {
+      "name": "calc",
+      "id": "urn:dev:pattern:calculator",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Calculator",
+        "category": "patterns",
+        "slug": "calculator",
+        "title": "Invoice lines",
+        "currency": {
+          "$keep": "EUR"
+        },
+        "items": {
+          "$keep": [
+            {
+              "description": "Packaging",
+              "quantity": 2,
+              "unitPrice": 120.0
+            },
+            {
+              "description": "Delivery",
+              "quantity": 1,
+              "unitPrice": 45.5
+            }
+          ]
+        }
+      },
+      "hooks": {
+        "total": "def run(obj, params, save, load, delete):\n    total = 0.0\n    lines = 0\n    for item in (obj.get(\"items\") or []):\n        quantity = float(item.get(\"quantity\") or 0)\n        price = float(item.get(\"unitPrice\") or 0)\n        total = total + quantity * price\n        lines = lines + 1\n    obj[\"total\"] = total\n    obj[\"lines\"] = lines\n    save(obj)\n    return {\"total\": total, \"lines\": lines, \"currency\": obj.get(\"currency\")}\n"
+      }
+    }
+  ]
+}

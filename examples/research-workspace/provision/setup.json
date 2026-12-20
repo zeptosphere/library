@@ -1,0 +1,199 @@
+{
+  "entities": [
+    {
+      "name": "workspace",
+      "id": "urn:dev:library:research:workspace",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Workspace",
+        "category": "research-workspace",
+        "slug": "reading-room",
+        "title": "The reading room",
+        "questions": [
+          "urn:dev:library:question:q-identity-outlives",
+          "urn:dev:library:question:q-agents-leave-structure"
+        ],
+        "shelf": {
+          "$keep": [
+            "urn:dev:library:reference:ref-irma",
+            "urn:dev:library:reference:ref-persistence",
+            "urn:dev:library:reference:ref-agents",
+            "urn:dev:library:reference:ref-slow"
+          ]
+        },
+        "agents": {
+          "$keep": [
+            "urn:dev:library:agent:reader"
+          ]
+        },
+        "runs": {
+          "$keep": 0
+        },
+        "lastRun": {
+          "$keep": null
+        }
+      },
+      "hooks": {
+        "ask": "def run(obj, params, save, load, delete):\n    qid = params.get(\"question\") or (params.get(\"payload\") or {}).get(\"question\")\n    if not qid:\n        return {\"error\": \"no question given\"}\n    question = load(qid)\n    if question is None:\n        return {\"error\": \"no such question: \" + str(qid)}\n    tags = [str(t).lower() for t in (question.get(\"tags\") or [])]\n    best = None\n    best_score = 0\n    shelf = params.get(\"shelf\") or obj.get(\"shelf\") or []\n    for identity in shelf:\n        reference = load(identity)\n        if reference is None:\n            continue\n        rtags = [str(t).lower() for t in (reference.get(\"tags\") or [])]\n        score = 0\n        for tag in rtags:\n            if tag in tags:\n                score = score + 1\n        if score > best_score:\n            best = reference\n            best_score = score\n    if best is None:\n        return {\"answered\": False, \"reason\": \"nothing on the shelf shares a tag with \" + \", \".join(tags)}\n    slug = str(question.get(\"slug\") or qid).split(\":\")[-1]\n    identity = \"urn:dev:library:finding:\" + slug + \"-1\"\n    existing = load(identity)\n    if existing is not None:\n        return {\"answered\": False, \"reason\": \"already answered\", \"finding\": identity}\n    finding = {\n        \"@context\": \"https://sodea.org/context/1\",\n        \"@id\": identity,\n        \"@type\": \"Finding\",\n        \"category\": \"research-workspace\",\n        \"slug\": slug + \"-1\",\n        \"title\": \"On: \" + str(question.get(\"title\")),\n        \"claim\": best.get(\"snippet\"),\n        \"cites\": [best.get(\"@id\")],\n        \"confidence\": \"low — one source, matched on tags\",\n        \"by\": params.get(\"agent\") or \"urn:dev:library:agent:reader\",\n        \"method\": \"tag overlap\",\n        \"matched\": best_score,\n        \"question\": qid,\n        \"madeAt\": datetime_now().isoformat(timespec=\"seconds\")\n    }\n    save(finding)\n    question[\"findings\"] = (question.get(\"findings\") or []) + [identity]\n    question[\"status\"] = \"answered\"\n    save(question)\n    obj[\"runs\"] = int(obj.get(\"runs\") or 0) + 1\n    obj[\"lastRun\"] = datetime_now().isoformat(timespec=\"seconds\")\n    save(obj)\n    counter = load(\"urn:dev:library:agent:reader\")\n    if counter is not None:\n        counter[\"runs\"] = int(counter.get(\"runs\") or 0) + 1\n        save(counter)\n    return {\"answered\": True, \"finding\": identity, \"cites\": [best.get(\"@id\")], \"matched\": best_score}\n",
+        "grade": "def run(obj, params, save, load, delete):\n    # A hypothesis grades itself from its own evidence. The grade is not computed by the application.\n    hid = params.get(\"hypothesis\")\n    if not hid:\n        return {\"error\": \"no hypothesis given\"}\n    hypothesis = load(hid)\n    if hypothesis is None:\n        return {\"error\": \"no such hypothesis: \" + str(hid)}\n    supporting = len(hypothesis.get(\"for\") or [])\n    against = len(hypothesis.get(\"against\") or [])\n    if supporting == 0 and against == 0:\n        status = \"open\"\n    elif supporting > against:\n        status = \"supported\"\n    elif against > supporting:\n        status = \"contested\"\n    else:\n        status = \"balanced\"\n    hypothesis[\"status\"] = status\n    hypothesis[\"grade\"] = {\"for\": supporting, \"against\": against}\n    save(hypothesis)\n    return {\"hypothesis\": hid, \"status\": status, \"for\": supporting, \"against\": against}\n"
+      }
+    },
+    {
+      "name": "agent",
+      "id": "urn:dev:library:agent:reader",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Agent",
+        "category": "research-workspace",
+        "slug": "reading-agent",
+        "title": "The reading agent",
+        "method": "tag overlap over the reference shelf",
+        "model": "none — a rule, deliberately",
+        "runs": {
+          "$keep": 0
+        }
+      }
+    },
+    {
+      "name": "refIrma",
+      "id": "urn:dev:library:reference:ref-irma",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Reference",
+        "category": "research-workspace",
+        "slug": "ref-irma",
+        "title": "IATA ONE Record: the specification",
+        "url": "https://www.iata.org/en/programs/cargo/e/one-record/",
+        "tags": [
+          "air cargo",
+          "interoperability",
+          "standards"
+        ],
+        "snippet": "A single record per shipment, shared between parties as a linked data object."
+      }
+    },
+    {
+      "name": "refData",
+      "id": "urn:dev:library:reference:ref-persistence",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Reference",
+        "category": "research-workspace",
+        "slug": "ref-persistence",
+        "title": "Persistence and identity in object stores",
+        "url": "https://example.org/persistence-identity",
+        "tags": [
+          "persistence",
+          "identity",
+          "architecture"
+        ],
+        "snippet": "Identity outlives the process that wrote the object; storage is an implementation detail."
+      }
+    },
+    {
+      "name": "refAgent",
+      "id": "urn:dev:library:reference:ref-agents",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Reference",
+        "category": "research-workspace",
+        "slug": "ref-agents",
+        "title": "Agents that leave their work behind",
+        "url": "https://example.org/agents-and-structure",
+        "tags": [
+          "agents",
+          "architecture",
+          "structure"
+        ],
+        "snippet": "An agent's output is more useful as structure than as text."
+      }
+    },
+    {
+      "name": "refSlow",
+      "id": "urn:dev:library:reference:ref-slow",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Reference",
+        "category": "research-workspace",
+        "slug": "ref-slow",
+        "title": "Slow data, long-lived records",
+        "url": "https://example.org/slow-data",
+        "tags": [
+          "persistence",
+          "interoperability",
+          "air cargo"
+        ],
+        "snippet": "The expensive part of cargo data is not the volume; it is the lifetime."
+      }
+    },
+    {
+      "name": "q1",
+      "id": "urn:dev:library:question:q-identity-outlives",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Question",
+        "category": "research-workspace",
+        "slug": "q-identity-outlives",
+        "title": "Should an entity outlive the application that created it?",
+        "asked": "2026-12-13",
+        "tags": {
+          "$keep": [
+            "persistence",
+            "identity"
+          ]
+        },
+        "status": {
+          "$keep": "open"
+        },
+        "findings": {
+          "$keep": []
+        }
+      }
+    },
+    {
+      "name": "q2",
+      "id": "urn:dev:library:question:q-agents-leave-structure",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Question",
+        "category": "research-workspace",
+        "slug": "q-agents-leave-structure",
+        "title": "What should an agent leave behind?",
+        "asked": "2026-12-13",
+        "tags": {
+          "$keep": [
+            "agents",
+            "structure"
+          ]
+        },
+        "status": {
+          "$keep": "open"
+        },
+        "findings": {
+          "$keep": []
+        }
+      }
+    },
+    {
+      "name": "h1",
+      "id": "urn:dev:library:hypothesis:h-structure-beats-text",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Hypothesis",
+        "category": "research-workspace",
+        "slug": "h-structure-beats-text",
+        "title": "Structure is worth more than prose",
+        "statement": "An agent that writes entities is more useful later than one that writes a summary.",
+        "status": {
+          "$keep": "open"
+        },
+        "for": {
+          "$keep": []
+        },
+        "against": {
+          "$keep": []
+        }
+      }
+    }
+  ]
+}

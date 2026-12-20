@@ -24,11 +24,6 @@
     "urn:example:task:two",
     "urn:example:sensor:kiln"
   ],
-  "proteus": {
-    "setup": "proteus/setup.proteus",
-    "reset": "proteus/reset.sh",
-    "remove": "proteus/remove.sh"
-  },
   "app": {
     "entry": null,
     "mount": null,
@@ -36,7 +31,11 @@
   },
   "requires": {
     "server": "morpheus",
-    "proteus": "v1.0.0",
     "external": []
+  },
+  "provision": {
+    "setup": "provision/setup.json",
+    "reset": "provision/reset.sh",
+    "remove": "provision/remove.sh"
   }
 }

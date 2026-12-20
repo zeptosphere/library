@@ -27,7 +27,7 @@ this in its own code, and a second interface would have to repeat it.
 ## Run it
 
 ```bash
-bash proteus/provision.sh
+bash provision/provision.sh
 bash tests/check.sh
 ```
 

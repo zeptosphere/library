@@ -12,7 +12,7 @@ An environment in which a person and an agent accumulate findings, references, h
 ## Run it
 
 ```bash
-bash proteus/provision.sh
+bash provision/provision.sh
 bash tests/check.sh          # 11 checks
 ```
 

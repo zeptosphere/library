@@ -17,7 +17,7 @@ condition.
 ## Run it
 
 ```bash
-bash proteus/provision.sh
+bash provision/provision.sh
 bash tests/check.sh
 ```
 

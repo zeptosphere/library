@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "name": "root",
+      "id": "urn:dev:library:topic:library",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Topic",
+        "category": "mind-map",
+        "slug": "library",
+        "title": {
+          "$keep": "Library"
+        },
+        "body": {
+          "$keep": "Reproducible environments rather than code samples."
+        },
+        "x": {
+          "$keep": 0
+        },
+        "y": {
+          "$keep": 0
+        },
+        "children": {
+          "$keep": [
+            "urn:dev:library:topic:examples",
+            "urn:dev:library:topic:ecosystems",
+            "urn:dev:library:topic:patterns"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ex",
+      "id": "urn:dev:library:topic:examples",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Topic",
+        "category": "mind-map",
+        "slug": "examples",
+        "title": {
+          "$keep": "Examples"
+        },
+        "body": {
+          "$keep": "Complete applications: notes, mind map, projects."
+        },
+        "x": {
+          "$keep": -300
+        },
+        "y": {
+          "$keep": 130
+        },
+        "parents": {
+          "$keep": [
+            "urn:dev:library:topic:library"
+          ]
+        }
+      }
+    },
+    {
+      "name": "eco",
+      "id": "urn:dev:library:topic:ecosystems",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Topic",
+        "category": "mind-map",
+        "slug": "ecosystems",
+        "title": {
+          "$keep": "Ecosystems"
+        },
+        "body": {
+          "$keep": "Applications sharing one collection of entities."
+        },
+        "x": {
+          "$keep": 0
+        },
+        "y": {
+          "$keep": 130
+        },
+        "parents": {
+          "$keep": [
+            "urn:dev:library:topic:library"
+          ]
+        }
+      }
+    },
+    {
+      "name": "pat",
+      "id": "urn:dev:library:topic:patterns",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Topic",
+        "category": "mind-map",
+        "slug": "patterns",
+        "title": {
+          "$keep": "Patterns"
+        },
+        "body": {
+          "$keep": "Single-capability entities: a counter, a clock, a watchdog."
+        },
+        "x": {
+          "$keep": 300
+        },
+        "y": {
+          "$keep": 130
+        },
+        "parents": {
+          "$keep": [
+            "urn:dev:library:topic:library"
+          ]
+        }
+      }
+    }
+  ]
+}

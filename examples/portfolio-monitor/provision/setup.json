@@ -1,0 +1,255 @@
+{
+  "entities": [
+    {
+      "name": "eqA",
+      "id": "urn:dev:library:instrument:equity-a",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Instrument",
+        "category": "portfolio-monitor",
+        "slug": "equity-a",
+        "title": "Northwind Infrastructure",
+        "symbol": {
+          "$keep": "NWI"
+        },
+        "currency": {
+          "$keep": "EUR"
+        },
+        "price": {
+          "$keep": 124.0
+        },
+        "prevClose": {
+          "$keep": 124.0
+        },
+        "seed": {
+          "$keep": 11
+        }
+      }
+    },
+    {
+      "name": "eqB",
+      "id": "urn:dev:library:instrument:equity-b",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Instrument",
+        "category": "portfolio-monitor",
+        "slug": "equity-b",
+        "title": "Meridian Logistics",
+        "symbol": {
+          "$keep": "MLG"
+        },
+        "currency": {
+          "$keep": "EUR"
+        },
+        "price": {
+          "$keep": 86.5
+        },
+        "prevClose": {
+          "$keep": 86.5
+        },
+        "seed": {
+          "$keep": 29
+        }
+      }
+    },
+    {
+      "name": "bond",
+      "id": "urn:dev:library:instrument:bond",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Instrument",
+        "category": "portfolio-monitor",
+        "slug": "bond",
+        "title": "Euro government 2032",
+        "symbol": {
+          "$keep": "EGB32"
+        },
+        "currency": {
+          "$keep": "EUR"
+        },
+        "price": {
+          "$keep": 101.2
+        },
+        "prevClose": {
+          "$keep": 101.2
+        },
+        "seed": {
+          "$keep": 43
+        }
+      }
+    },
+    {
+      "name": "market",
+      "id": "urn:dev:library:market",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Market",
+        "category": "portfolio-monitor",
+        "slug": "market",
+        "title": "Simulated market",
+        "instruments": {
+          "$keep": [
+            "urn:dev:library:instrument:equity-a",
+            "urn:dev:library:instrument:equity-b",
+            "urn:dev:library:instrument:bond"
+          ]
+        },
+        "ticks": {
+          "$keep": 0
+        },
+        "note": {
+          "$keep": "Prices are simulated by a deterministic walk. Nothing else about this example is."
+        },
+        "_private": {
+          "schedule": {
+            "hook": "onTick",
+            "interval": "10s"
+          }
+        }
+      },
+      "hooks": {
+        "onTick": "def run(obj, params, save, load, delete):\n    moved = 0\n    for identity in (obj.get(\"instruments\") or []):\n        instrument = load(identity)\n        if not instrument:\n            continue\n        seed = int(instrument.get(\"seed\") or 7)\n        seed = (seed * 1103515245 + 12345) % 2147483648\n        reference = float(instrument.get(\"prevClose\") or instrument.get(\"price\") or 0)\n        step = ((seed % 81) - 40) / 1000.0\n        price = reference * (1.0 + step)\n        instrument[\"price\"] = int(price * 100) / 100.0\n        instrument[\"seed\"] = seed\n        save(instrument)\n        moved = moved + 1\n    obj[\"ticks\"] = int(obj.get(\"ticks\") or 0) + 1\n    obj[\"lastTick\"] = datetime_now().isoformat(timespec=\"seconds\")\n    save(obj)\n    return {\"moved\": moved, \"ticks\": obj[\"ticks\"]}\n"
+      }
+    },
+    {
+      "name": "holdA",
+      "id": "urn:dev:library:holding:a",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Holding",
+        "category": "portfolio-monitor",
+        "slug": "holding-nwi",
+        "title": "Northwind",
+        "instrument": {
+          "$keep": "urn:dev:library:instrument:equity-a"
+        },
+        "quantity": {
+          "$keep": 240
+        },
+        "costBasis": {
+          "$keep": 26800.0
+        }
+      }
+    },
+    {
+      "name": "holdB",
+      "id": "urn:dev:library:holding:b",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Holding",
+        "category": "portfolio-monitor",
+        "slug": "holding-mlg",
+        "title": "Meridian",
+        "instrument": {
+          "$keep": "urn:dev:library:instrument:equity-b"
+        },
+        "quantity": {
+          "$keep": 500
+        },
+        "costBasis": {
+          "$keep": 40000.0
+        }
+      }
+    },
+    {
+      "name": "holdC",
+      "id": "urn:dev:library:holding:c",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Holding",
+        "category": "portfolio-monitor",
+        "slug": "holding-egb",
+        "title": "Euro government 2032",
+        "instrument": {
+          "$keep": "urn:dev:library:instrument:bond"
+        },
+        "quantity": {
+          "$keep": 300
+        },
+        "costBasis": {
+          "$keep": 30000.0
+        }
+      }
+    },
+    {
+      "name": "port",
+      "id": "urn:dev:library:portfolio:main",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Portfolio",
+        "category": "portfolio-monitor",
+        "slug": "main",
+        "title": "Personal portfolio",
+        "currency": {
+          "$keep": "EUR"
+        },
+        "holdings": {
+          "$keep": [
+            "urn:dev:library:holding:a",
+            "urn:dev:library:holding:b",
+            "urn:dev:library:holding:c"
+          ]
+        },
+        "value": {
+          "$keep": 0.0
+        },
+        "cost": {
+          "$keep": 0.0
+        },
+        "pnl": {
+          "$keep": 0.0
+        },
+        "driftPct": {
+          "$keep": 0.0
+        },
+        "status": {
+          "$keep": "ok"
+        },
+        "computedAt": {
+          "$keep": null
+        }
+      },
+      "hooks": {
+        "revalue": "def run(obj, params, save, load, delete):\n    value = 0.0\n    cost = 0.0\n    rows = []\n    for identity in (obj.get(\"holdings\") or []):\n        holding = load(identity)\n        if not holding:\n            continue\n        instrument = load(holding.get(\"instrument\") or \"\")\n        quantity = float(holding.get(\"quantity\") or 0)\n        basis = float(holding.get(\"costBasis\") or 0)\n        price = float((instrument or {}).get(\"price\") or 0)\n        position = quantity * price\n        holding[\"price\"] = price\n        holding[\"value\"] = position\n        holding[\"pnl\"] = position - basis\n        holding[\"pnlPct\"] = ((position - basis) / basis * 100.0) if basis else 0.0\n        save(holding)\n        value = value + position\n        cost = cost + basis\n        rows.append({\"holding\": holding.get(\"title\"), \"value\": position, \"pnl\": position - basis})\n    obj[\"value\"] = value\n    obj[\"cost\"] = cost\n    obj[\"pnl\"] = value - cost\n    obj[\"driftPct\"] = ((value - cost) / cost * 100.0) if cost else 0.0\n    obj[\"status\"] = \"ok\"\n    obj[\"computedAt\"] = datetime_now().isoformat(timespec=\"seconds\")\n    save(obj)\n    return {\"value\": value, \"cost\": cost, \"pnl\": obj[\"pnl\"], \"driftPct\": obj[\"driftPct\"], \"rows\": rows}\n"
+      }
+    },
+    {
+      "name": "monitor",
+      "id": "urn:dev:library:monitor:drift",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Monitor",
+        "category": "portfolio-monitor",
+        "slug": "monitor-drift",
+        "title": "Portfolio drift",
+        "subject": {
+          "$keep": "urn:dev:library:portfolio:main"
+        },
+        "condition": {
+          "$keep": "driftPct"
+        },
+        "limit": {
+          "$keep": 4.0
+        },
+        "status": {
+          "$keep": "ok"
+        },
+        "alerts": {
+          "$keep": 0
+        },
+        "lastCheck": {
+          "$keep": null
+        },
+        "_private": {
+          "schedule": {
+            "hook": "onTick",
+            "interval": "15s"
+          }
+        }
+      },
+      "hooks": {
+        "onTick": "def run(obj, params, save, load, delete):\n    subject = load(obj.get(\"subject\") or \"\")\n    if not subject:\n        obj[\"status\"] = \"unreadable\"\n        save(obj)\n        return {\"status\": \"unreadable\"}\n    value = float(subject.get(obj.get(\"condition\") or \"driftPct\") or 0)\n    limit = float(obj.get(\"limit\") or 0)\n    magnitude = value if value >= 0 else -value\n    exceeded = magnitude >= limit\n    obj[\"observed\"] = value\n    obj[\"status\"] = \"breach\" if exceeded else \"ok\"\n    obj[\"lastCheck\"] = datetime_now().isoformat(timespec=\"seconds\")\n    if exceeded:\n        obj[\"alerts\"] = int(obj.get(\"alerts\") or 0) + 1\n    save(obj)\n    return {\"observed\": value, \"status\": obj[\"status\"], \"alerts\": obj[\"alerts\"]}\n"
+      }
+    }
+  ]
+}

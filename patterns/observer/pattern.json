@@ -1,0 +1,33 @@
+{
+  "entities": [
+    {
+      "name": "observer",
+      "id": "urn:dev:pattern:observer",
+      "fields": {
+        "@context": "https://sodea.org/context/1",
+        "@type": "Observer",
+        "category": "patterns",
+        "slug": "observer",
+        "title": "Observer",
+        "seen": {
+          "$keep": 0
+        },
+        "lastEvent": {
+          "$keep": null
+        },
+        "lastPayload": {
+          "$keep": {}
+        }
+      },
+      "hooks": {
+        "onEvent": "def run(obj, params, save, load, delete):\n    obj[\"seen\"] = int(obj.get(\"seen\") or 0) + 1\n    obj[\"lastEvent\"] = params.get(\"eventType\") or obj.get(\"lastEvent\")\n    obj[\"lastPayload\"] = params.get(\"payload\") or params\n    save(obj)\n    return {\"seen\": obj[\"seen\"]}\n"
+      },
+      "subscriptions": [
+        {
+          "eventType": "Ping",
+          "filter": {}
+        }
+      ]
+    }
+  ]
+}
